@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Installation - {{ in_no }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 10mm;
+            height: auto;
+            margin-bottom: 263px;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12px;
+            margin: 0;
+            padding: 0;
+        }
+        .vertical-line{
+            margin-bottom: 1px;
+        }
+        .main-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid black;
+            margin-bottom: 0;
+        }
+
+        .main-table th,
+        .main-table td {
+            
+            border: 1px solid rgb(255, 255, 255);
+            padding: 4px;
+            text-align: left;
+        }
+
+        .header {
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 5px;
+            background-color: #fff;
+        }
+
+        .company-logo {
+            float: left;
+            width: 80px;
+            margin-right: 10px;
+            background-color: #fff;
+        }
+
+        .company-name {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+            background-color: #fff;
+        }
+
+        .company-details {
+            font-size: 11px;
+            margin-bottom: 19px;
+            line-height: 1.3;
+            background-color: #fff;
+        }
+        .company{
+            background-color: #fff;
+        }
+        .consignee-details {
+            vertical-align: top;
+            padding: 19px;
+            background-color: #ffffff;
+            
+        }
+
+        .dc-details {
+            text-align: left;
+            vertical-align: top;
+            width: 50%;
+            padding: 5px;
+            background-color: #fff;
+        }
+
+        .dc-details table td {
+            text-align: left;
+            padding-left: 1px;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            
+        }
+
+        .items-table thead {
+            display: table-header-group;
+            
+        }
+
+        .items-table th {
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+            font-size: 11px;
+            border: 1px solid black;
+            
+            
+        }
+
+        .items-table td {
+    text-align: center;
+    padding: 5px;
+    font-size: 11px;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    font-family: "Times New Roman", Times, serif;
+    
+    /* Base text wrapping properties */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    white-space: normal;
+    max-width: 100%;
+}
+
+/* Description column styling (2nd column) */
+.items-table td:nth-child(2) {
+    text-align: left;
+    line-height: 1.3;
+}
+
+/* HSN/SAC column styling (3rd column) */
+.items-table td:nth-child(3) {
+    /* Force break anywhere needed for numbers/codes */
+    word-break: break-all;
+    /* Add a small right padding to prevent text touching border */
+    padding-right: 2px;
+}
+
+/* Add this to your selector that sets column widths */
+.items-table th:nth-child(3) {
+    /* Ensure width is properly maintained */
+    width: 9%;
+    min-width: 60px; /* Minimum width to prevent extreme narrowing */
+}
+
+
+        .right {
+            text-align: right;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 99.9%;
+            border: 1px solid rgb(255, 255, 255);
+            padding-top: 0px;
+            padding-bottom: 0px;
+            margin-bottom: -209px;
+            margin-left: 0px;
+        }
+
+        .footer table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .footer table td {
+            border: none;
+        }
+
+        .items-table tbody tr td {
+            position: relative;
+        }
+
+        .vertical-line {
+            position: fixed;
+            top: 0;
+            bottom: -45px;
+            width: 1px;
+            background-color: black;
+            z-index: -1;
+        }
+        
+        .foot-row {
+            position: absolute;
+            bottom: 0;
+            width: 99.4%;
+            background-color: #fff;
+            margin-bottom: -70px;
+            margin-left: -3px;
+            font-family: "Times New Roman", Times, serif;
+        }
+         /* .terms {
+        margin-top: 133px;
+        border: 1px solid black; 
+        border-bottom: none;
+        padding: 10px; 
+        height: 133px; 
+        position: fixed;
+        width: 97.2%;
+        } 
+        
+
+         .terms-columns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    gap: 20px; 
+} 
+
+ .terms-col {
+    width: 48%;
+}
+
+
+        .terms strong {
+            display: block;
+            font-size: 16px; 
+            margin-bottom: 10px; 
+            top: 1px; 
+        }  */
+
+        .terms {
+    margin-top: -165px;
+    border: 1px solid black;
+    border-bottom: none;
+    padding: 10px;
+    height: 133px;
+    width: 97.2%;
+    margin-left: -1.2px;
+    margin-bottom: 10px;
+}
+
+.terms strong {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.terms-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.terms-table td {
+    padding: 2px 8px;
+    vertical-align: top;
+    width: 50%;
+}
+
+
+
+    </style>
+</head>
+
+<body>
+
+   
+    <div class="vertical-line" style="left: 0mm; z-index: 1;"></div> 
+    <div class="vertical-line" style="left: 8mm;"></div>   
+    <!-- <div class="vertical-line" style="left: 75mm;"></div>  -->
+    <div class="vertical-line" style="left: 93mm;"></div>   
+    <!-- <div class="vertical-line" style="left: 104.6mm;"></div>    -->
+    <div class="vertical-line" style="left: 122mm;"></div>  
+    <div class="vertical-line" style="left: 135.4mm;"></div>   
+    <!-- <div class="vertical-line" style="left: 161.7mm;"></div>    -->
+    <div class="vertical-line" style="left: 100%; z-index: 1;"></div>
+    
+    
+    <table class="main-table">
+        <tr>
+            <td colspan="2" style="padding: 0;">
+                <table class="items-table">
+                    <thead>
+                        <!-- <tr>
+                            <td colspan="{% if is_igst %}8{% else %}10{% endif %}" class="header" style="border-top: 1px solid black; border-left: none; border-bottom: 1px solid black; border-right:none">
+                                <h2 style="margin: 0;">Tax Invoice</h2>
+                            </td>
+                        </tr> -->
+                        <tr>
+<td colspan="{% if is_igst %}8{% else %}10{% endif %}" class="company" 
+    style="width:100%; border-bottom: 1px solid rgb(0, 0, 0); border-right: none; border-top: 1px solid black;">
+                              <div style="display: flex; align-items: flex-start; justify-content: space-between; text-align: left;">
+                                <div style="display: flex; align-items: stretch; width: 100%;">
+
+                                    <div style="width: 60%; display: flex; align-items: flex-start;">
+                                      <div style="width: 80px; height: 80px; margin-right: 15px;">
+                                        <img class = "company-logo" src="data:image/png;base64,
+                                        
+                                        " style="height: 80px; width: 80px;"/>                                      </div>
+
+
+
+
+                                        <div style="flex-grow: 1; display: flex; align-items: center; justify-content: center;">
+                                            <div style="font-size: 24px;  white-space: nowrap; margin-left: 120px;margin-top: 30px;">
+                                                Installation Certificate
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+                                  
+                                   
+                            </td>
+                          </tr>
+                          
+                          
+
+                          <tr style="background-color: white; z-index: 100;">
+                            <td colspan="10" style="padding: 0; border-bottom: 1px solid black; border-left: none;border-right:none">
+                              <div style="display: flex; width: 100%; font-size: 13px;">
+                                
+                                <!-- Left Block -->
+                                <div style="flex: 1.24; padding: 10px; border-right: 1px solid black;text-align: left;">
+                                  <strong>Supplier :</strong><br>
+                                  The Zigma Technologies India ( P) Limited<br>
+                                  Amara Complex,747,S.K.C.Road,<br>
+                                  Erode-638001.Ph:9791933083,74<br>
+                                  
+                                  <strong>Email:</strong> info@zigmaindia.com<br>
+                                  <strong>Web:</strong> www.zigmaindia.com
+                                </div>
+                          
+                                <!-- Right Block -->
+                                <div style="flex: 1; padding: 10px 10px 10px 10px;text-align: left;">
+                                  <strong>Consignee Address :</strong><br>
+                                  {{contact_company}}<br>
+                                  <strong>GSTIN :</strong> UnRegistered
+                                </div>
+                          
+                              </div>
+                            </td>
+                          </tr>
+                          <tr style="background-color: white; z-index: 100;">
+                            <td colspan="10" style="padding: 0; border-bottom: 1px solid black; border-left: none;border-right:none">
+                              <div style="display: flex; width: 100%; font-size: 13px;">
+                                
+                                <!-- Left Block -->
+                                <div style="flex: 1.24; padding: 10px; border-right: 1px solid black;text-align: left;">
+                                  <strong>PO No : </strong> Ms Sandhiya Mail Confirmation<br><br>
+                                  <strong>PO Date :</strong> 07/07/2025<br>
+                                </div>
+                          
+                                <!-- Right Block -->
+                                <div style="flex: 1; padding: 10px 10px 10px 10px;text-align: left;">
+                                  <strong>DC No :</strong>DC02159/25-26<br><br>
+                                  
+                                  <strong>DC Date :</strong> 07/07/2025<br>
+                                </div>
+                          
+                              </div>
+                            </td>
+                          </tr>
+                  
+                 
+                        <tr>
+                            <th style="width: 0.1%; border: none;">S.No</th>
+                            <th style="width: 50%; border: none;">Installed Hardware</th>
+                            <th style="width: 10%;text-align: left; border: none;padding-right: 12px;">Serial Number</th>
+                          
+                            <th style="width: 10%; border:none;">Qty</th>
+                            <th style="width: 17%; border-left: none; border-bottom: 1px;border-right: none;">Remarks</th>
+
+                        </tr>
+                        <tr>
+    <td colspan="8" style="border-top: 0.5px solid black; padding: 0;border-bottom: none;"></td>
+</tr>
+
+                        
+
+                        
+                    </thead>
+
+                    <tbody>
+                        {% for item in items %}
+                        <tr class="no-row" style="border-left: none; border-bottom: none;">
+                            <td style="border: none;">{{ loop.index }}</td>
+                            <td style="border: none;">{{ item.description }}</td>
+                            <td style="text-align: left; border: none;">{{ item.hsn }}</td>
+
+                            <td style="border: none;">{{ item.qty }}</td>
+                            <td class="right" style="border: none;">{{ "%.2f"|format(item.rate) }}</td>
+                           
+                        </tr>
+                        {% endfor %}
+                        
+                         
+                    </tbody>
+                    
+                </table>
+               
+                
+            </td>
+        </tr>
+      
+        
+        <tr>
+            <td colspan="2">
+              <div class="footer">
+                <!-- Declaration -->
+                <div style="border: 1px solid black; padding: 5px; margin-left: -6px; margin-right: 5px;">
+                  <strong>Certified that the above goods are installed and working in good condition.</strong><br>
+                 
+                </div>
+          
+                <!-- Bank Details and Signature -->
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid black; margin-top: -1px; margin-left: -6px;">
+                  <tr>
+                    <td style="width: 30%; padding: 10px; border-right: 1px solid black; vertical-align: top;">
+                      <strong style="text-align: center;">CUSTOMER :</strong><br><br>
+                      <strong>Name :</strong> : Indian Overseas Bank<br><br>
+                      <strong>Signature :</strong> : 002502000004546<br><br>
+                      <strong>Date :</strong> : Erode Main & IOBA0000025<br><br>
+                     <strong>Office Seal :</strong> : Erode Main & IOBA0000025
+
+                    </td>
+                    <td style="width: 30%; padding: 10px; border-right: 1px solid black; vertical-align: top;">
+                      <strong style="text-align: center;">SUPPLIER :</strong><br><br>
+                      <strong>Name :</strong> : Indian Overseas Bank<br><br>
+                      <strong>Signature :</strong> : 002502000004546<br><br>
+                      <strong>Date :</strong> : Erode Main & IOBA0000025<br><br>
+                     <strong>Office Seal :</strong> : Erode Main & IOBA0000025
+
+                    </td>
+                    <td style="width: 30%; padding: 10px; border-right: 1px solid black; vertical-align: top;">
+                      <strong style="text-align: center;">INSTALLATION DETAIL :</strong><br><br>
+                      <strong>Installation Date :</strong> : Indian Overseas Bank<br><br>
+                      <strong>Service Eng Name</strong> : 002502000004546<br><br>
+                      <!-- <strong>Date :</strong> : Erode Main & IOBA0000025<br> -->
+                     <strong>Signature :</strong> : Erode Main & IOBA0000025<br>
+
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+          </tr>
+          
+    </table>
+    
+</body>
+</html>

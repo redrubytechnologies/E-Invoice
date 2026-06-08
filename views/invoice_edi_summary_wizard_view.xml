@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_invoice_edi_summary_wizard_form" model="ir.ui.view">
+        <field name="name">invoice.edi.summary.wizard.form</field>
+        <field name="model">invoice.edi.summary.wizard</field>
+        <field name="arch" type="xml">
+            <form string="E-Invoice Summary">
+                <sheet>
+                    <field name="generate_mode" invisible="1"/>
+                    <div class="alert alert-info mb-3" role="alert">
+                        <strong>Buyer Details Source: </strong>
+                        <field name="buyer_source" readonly="1" nolabel="1" class="d-inline"/>
+                    </div>
+
+                    <!-- Transaction + Document Details side by side -->
+                    <div class="row">
+                        <div class="col-6">
+                            <group string="Transaction Details">
+                                <field name="tran_tax_sch" string="Tax Scheme"/>
+                                <field name="tran_sup_typ" string="Supply Type"/>
+                                <field name="tran_reg_rev" string="Reverse Charge"/>
+                                <field name="tran_igst_intra" string="IGST on Intra-State"/>
+                            </group>
+                        </div>
+                        <div class="col-6">
+                            <group string="Document Details">
+                                <field name="doc_typ" string="Type"/>
+                                <field name="doc_no" string="Invoice Number"/>
+                                <field name="doc_dt" string="Invoice Date"/>
+                            </group>
+                        </div>
+                    </div>
+
+                    <!-- Seller + Buyer Details side by side -->
+                    <div class="row mt-2">
+                        <div class="col-6">
+                            <group string="Seller Details">
+                                <field name="sel_gstin" string="GSTIN"/>
+                                <field name="sel_lgl_nm" string="Legal Name"/>
+                                <field name="sel_addr1" string="Address 1"/>
+                                <field name="sel_addr2" string="Address 2"
+                                       invisible="not sel_addr2"/>
+                                <field name="sel_loc" string="City"/>
+                                <field name="sel_pin" string="PIN"/>
+                                <field name="sel_stcd" string="State Code"/>
+                                <field name="sel_ph" string="Phone"/>
+                                <field name="sel_em" string="Email"/>
+                            </group>
+                        </div>
+                        <div class="col-6">
+                            <group string="Buyer Details">
+                                <field name="buy_gstin" string="GSTIN"/>
+                                <field name="buy_lgl_nm" string="Legal Name"/>
+                                <field name="buy_addr1" string="Address 1"/>
+                                <field name="buy_addr2" string="Address 2"
+                                       invisible="not buy_addr2"/>
+                                <field name="buy_loc" string="City"/>
+                                <field name="buy_pin" string="PIN"/>
+                                <field name="buy_stcd" string="State Code"/>
+                                <field name="buy_pos" string="Place of Supply"/>
+                            </group>
+                        </div>
+                    </div>
+
+                    <!-- Value Details -->
+                    <div class="row mt-2 justify-content-end">
+                        <div class="col-5">
+                            <group string="Value Details">
+                                <field name="val_ass_val" string="Assessable Value"/>
+                                <field name="val_cgst"    string="CGST"/>
+                                <field name="val_sgst"    string="SGST"/>
+                                <field name="val_igst"    string="IGST"/>
+                                <field name="val_ces"     string="CESS"
+                                       invisible="val_ces == 0"/>
+                                <field name="val_rnd"     string="Round Off"
+                                       invisible="val_rnd == 0"/>
+                                <field name="val_tot"     string="Total Invoice Value"/>
+                            </group>
+                        </div>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_generate_einvoice"
+                            string="Generate E-Invoice"
+                            type="object"
+                            class="btn-primary"
+                            invisible="not generate_mode"/>
+                    <button name="action_download_json"
+                            string="Download JSON"
+                            type="object"
+                            class="btn-secondary"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

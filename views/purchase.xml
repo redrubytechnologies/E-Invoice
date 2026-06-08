@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_purchase_order_form_custom" model="ir.ui.view">
+        <field name="name">purchase.order.form.purchase.person</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="salesperson_ids"
+                       widget="many2many_tags"
+                       options="{'no_create': True, 'no_open': True}"
+                       string="Salespersons"/>
+            </xpath>
+
+            <!-- Insert after user_id -->
+            <xpath expr="//field[@name='cancel_remarks']" position="after">
+                <field name="purchase_person_id"/>
+                <field name="delivery_days" required="1"/>
+                <!-- <field name="warranty" required="1"/>
+                <field name="desc" required="1"/> -->
+                <!-- <field name="available_deal_ids" invisible="1"/> -->
+
+<field name="available_deal_lines" invisible="1"/>
+<field name="selected_deal_ids" 
+       widget="many2many_tags"
+       invisible="not work_order_no"
+       options="{'no_create': True, 'no_open': True}"
+       placeholder="Select one or more Deal IDs"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- show sale order item line in purchase order -->
+    <record id="view_purchase_order_form_item_lines_tab" model="ir.ui.view">
+        <field name="name">purchase.order.form.item.lines.tab</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/notebook/page[@name='products']" position="after">
+                <page string="Item Lines" name="po_item_lines" invisible="not work_order_no">
+                    <field name="po_item_line_ids" readonly="1">
+                        <tree>
+                            <field name="sale_order_id" string="Sale Order"/>
+                            <field name="item_details_id" string="Item"/>
+                            <field name="item_name" string="Item Name"/>
+                            <field name="description" string="Description"/>
+                            <field name="hsn_code" string="HSSN Code"/>
+                            <field name="order_qty" string="Order Qty"/>
+                            <field name="quotation_qty" string="Quotation Qty"/>
+                            <field name="unit_price" string="Unit Price"/>
+                            <field name="margin_percentage" string="Margin (%)"/>
+                            <field name="margin" string="Margin"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="tax_id" widget="many2many_tags" string="Taxes"/>
+                            <field name="price_subtotal" string="Tax Excl."/>
+                            <field name="is_warranty" string="Warranty"/>
+                            <field name="period" string="Warranty Period"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_purchase_order_form_payment_terms_below_remarks"
+                model="ir.ui.view">
+            <field name="name">purchase.order.form.payment.terms.below.remarks</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+
+                <!-- 1️⃣ REMOVE all existing Payment Terms fields -->
+                <xpath expr="//field[@name='payment_term_id']" position="replace"/>
+
+                <!-- 2️⃣ ADD Payment Terms ONLY below Remarks -->
+                <xpath expr="//field[@name='currency_id']" position="after">
+                    <field name="payment_term_id"/>
+                </xpath>
+
+            </field>
+        </record>
+    <record id="view_purchase_order_form_inherit_date_label" model="ir.ui.view">
+        <field name="name">purchase.order.date.label.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Replace label on the field -->
+            <xpath expr="//field[@name='date_planned']" position="attributes">
+                <attribute name="string">Date of Delivery</attribute>
+            </xpath>
+            <xpath expr="//field[@name='fiscal_position_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='payment_term_id']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Custom Create Bill button — replaces the standard hidden ones -->
+    <record id="view_purchase_order_form_create_bill_btn" model="ir.ui.view">
+        <field name="name">purchase.order.form.create.bill.button</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='button_approve']" position="after">
+                <button name="action_create_purchase_bill"
+                        string="Create Bill"
+                        type="object"
+                        class="oe_highlight"
+                        invisible="state not in ('purchase', 'done')"
+                        data-hotkey="w"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

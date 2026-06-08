@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit_work_order" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.work.order</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <header>
+            </header>
+            <xpath expr="//sheet/div[hasclass('oe_button_box')]" position="inside">
+    <button name="action_quotation_send"
+    class="oe_stat_button"
+    icon="fa-print"
+    type="object"
+    help="Print DC"  invisible="state == 'draft'">
+    <div class="o_form_field o_stat_info">
+        <span class="o_stat_text">Print Invoice</span>
+    </div>
+</button>
+<button name="action_einvoice_summary"
+    class="oe_stat_button"
+    icon="fa-eye"
+    type="object"
+    help="Preview E-Invoice Details"
+    invisible="state == 'draft' or move_type != 'out_invoice'">
+    <div class="o_form_field o_stat_info">
+        <span class="o_stat_text">E-Invoice</span>
+    </div>
+</button>
+<button name="action_bulk_serial_upload"
+    class="oe_stat_button"
+    icon="fa-barcode"
+    type="object"
+    help="Bulk Upload Serial Numbers"
+    invisible="1">
+    <div class="o_form_field o_stat_info">
+        <span class="o_stat_text">Serial Upload</span>
+    </div>
+</button>
+<button name="action_quotation_sent"
+    class="oe_stat_button"
+    icon="fa-print"
+    type="object"
+    help="Print DC"  invisible="state == 'draft'">
+    <div class="o_form_field o_stat_info">
+        <span class="o_stat_text">Scanner Invoice</span>
+    </div>
+</button>
+</xpath>
+            <xpath expr="//field[@name='l10n_in_gst_treatment']" position="after">
+                <field name="enable_round_off" widget="boolean_toggle" string="Round Off"/>
+            </xpath>
+            <xpath expr="//field[@name='l10n_in_gst_treatment']" position="before">
+                <!-- Customer Invoice fields -->
+                <field name="selected_dc_id" widget="many2one" invisible="move_type == 'in_invoice'" options="{'no_create': True, 'no_create_edit': True}"/>
+                <field name="work_order_id" invisible="move_type == 'in_invoice'" options="{'no_create': True, 'no_create_edit': True}"/>
+                <field name="work_order_type" invisible="not selected_dc_id or move_type == 'in_invoice'"/>
+                <!-- Vendor Bill fields -->
+                <field name="selected_po_id" invisible="move_type != 'in_invoice'"/>
+                <field name="po_work_order_ids" widget="many2many_tags" readonly="1"
+                       invisible="move_type != 'in_invoice' or not selected_po_id"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_date']" position="after">
+                        <field name="invoice_type" widget="radio"
+                               required="move_type != 'in_invoice'"
+                               invisible="move_type == 'in_invoice'"
+                               string="Invoice Type *"/>
+                        <!-- dc_consignee_partner_ids drives the dropdown domain -->
+                        <field name="dc_consignee_partner_ids" invisible="1"/>
+                        <field name="consignee_address_id"
+                            widget="res_partner_many2one"
+                            required="move_type != 'in_invoice'"
+                            invisible="move_type == 'in_invoice'"
+                            readonly="0"
+                            options="{'no_create': True, 'no_edit': True}"
+                            domain="dc_consignee_partner_ids and [('id', 'in', dc_consignee_partner_ids)] or []"
+                            context="{'show_address': 1, 'show_vat': True, 'list_view_ref': 'accounting.view_partner_consignee_address_list', 'tree_view_ref': 'accounting.view_partner_consignee_address_list'}"/>
+                        <!-- GST comparison badge shown below consignee address -->
+                        <field name="address_comparison" invisible="1"/>
+                        <div class="o_td_label" invisible="move_type == 'in_invoice'"></div>
+                        <div invisible="move_type == 'in_invoice'">
+                            <span invisible="address_comparison != 'same'"
+                                  class="badge rounded-pill"
+                                  style="background-color:#198754; color:#fff; font-size:13px; padding:4px 10px; font-weight:500;">
+                                Customer &amp; Consignee GST Same
+                            </span>
+                            <span invisible="address_comparison != 'different'"
+                                  class="badge rounded-pill"
+                                  style="background-color:#fd7e14; color:#fff; font-size:13px; padding:4px 10px; font-weight:500;">
+                                Customer &amp; Consignee GST Different
+                            </span>
+                        </div>
+            </xpath>
+            <xpath expr="//field[@name='payment_reference']" position="before">
+                        <!-- <field name="po_number" readonly="1"/> -->
+                        <field name="po_date" readonly="1" invisible="move_type == 'in_invoice'"/>
+                        <field name="submitted_to_customer" widget="radio" invisible="move_type == 'in_invoice'"/>
+                        <field name="submitted_date"
+                               invisible="submitted_to_customer != 'yes' or move_type == 'in_invoice'"/>
+            </xpath>
+            <xpath expr="//notebook/page[.//field[@name='invoice_line_ids']]" position="before">
+                <page string="Item Lines" invisible="move_type == 'in_invoice'">
+                    
+                    <field name="item_delivery_ids">
+                        <tree editable="bottom">
+                            <field name="available_item_ids" column_invisible="1"/>
+                            <field name="item_details_id"/>
+                            <field name="item_name"/>
+                            <field name="tally_item_name" readonly="0"/>
+                            <field name="description"/>
+                            <!-- <field name="product_uom_qty"/> -->
+                            <field name="order_qty"/>
+                            <field name="price_unit" string="Unit Price" readonly="0"/>
+                            <!-- <field name="price_subtotal"/> -->
+                            <field name="company_id" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                        <field name="tax_id" widget="many2many_tags" />
+                            <field name="sgst_percent" optional="hide"/>
+                            <field name="sgst_amount" optional="hide"/>
+                            <field name="cgst_percent" optional="hide"/>
+                            <field name="cgst_amount" optional="hide"/>
+                            <field name="igst_percent" optional="hide"/>
+                            <field name="igst_amount" optional="hide"/>
+                            <field name="price_tax" column_invisible="1"/>
+                            <field name="price_subtotal" string="Tax excl." />
+                            <field name="price_total"
+                                            string="Tax incl."
+                                                
+                                                optional="hide"/>
+                                    
+                                        <!-- <field name="tax_id" widget="many2many_tags"/> -->
+                        </tree>
+                        
+                               
+                    </field>
+                    <group class="oe_subtotal_footer oe_right" colspan="4" name="item_line_totals">
+                            <field name="item_untaxed_amount" string="Untaxed Amount" readonly="1"/>
+                            <field name="item_tax_amount" string="Tax Amount" readonly="1" invisible="1"/>
+                            <field name="item_sgst_amount" string="SGST Amount" readonly="1" invisible="item_sgst_amount == 0"/>
+                            <field name="item_cgst_amount" string="CGST Amount" readonly="1" invisible="item_cgst_amount == 0"/>
+                            <field name="item_igst_amount" string="IGST Amount" readonly="1" invisible="item_igst_amount == 0"/>
+                                
+
+                                <field name="item_total_amount" readonly="1"/>
+                                <field name="round_off_amount"  invisible="not enable_round_off"/>
+
+                    </group>
+                </page>
+            </xpath>
+
+            <xpath expr="//field[@name='item_delivery_ids']" position="before">
+                <group invisible="move_type == 'in_invoice'">
+                    <field name="delivery_ids" widget="many2many_tags"
+                           domain="[('sale_order_id', '=', work_order_id), ('picking_type_code', '=', 'outgoing')]"
+                           string="Related Deliveries *"
+                           required="move_type != 'in_invoice'"
+                           options="{'no_create': True, 'no_create_edit': True}"/>
+                </group>
+            </xpath>
+            
+
+
+        </field>
+    </record>
+    <record id="view_move_form_inherit_hide_gst" model="ir.ui.view">
+        <field name="name">account.move.form.hide.gst.fields</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!-- Hide Place of Supply -->
+            <xpath expr="//field[@name='l10n_in_state_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- Hide GST Treatment -->
+            <!-- <xpath expr="//field[@name='l10n_in_gst_treatment']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath> -->
+            <xpath expr="//group[@name='utm_link']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+    <record id="view_move_form_custom_hide_fields" model="ir.ui.view">
+        <field name="name">account.move.form.hide.incoterm.fiscalposition</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+
+            <!-- Hide Incoterm -->
+            <field name="invoice_incoterm_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+
+            <!-- Hide Incoterm Location -->
+            <field name="incoterm_location" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+
+            <!-- Hide Fiscal Position -->
+            <field name="fiscal_position_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            
+        </field>
+    </record>
+
+    <!-- changes soundharya for showing the item total amt instead of product total -->
+    <!-- <record id="view_move_form_balance_item_total" model="ir.ui.view">
+        <field name="name">account.move.form.balance.item.total</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="after">
+                <div class="oe_highlight"
+                     invisible="item_total_amount == 0"
+                     style="color:red; font-weight:bold; margin-top:10px;">
+                    Customer needs to pay the balance amount:
+                    <field name="item_total_amount" nolabel="1" readonly="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record> -->
+
+
+    <!-- changes soundharya for showing the item total amt instead of product total -->
+    <record id="view_move_form_balance_item_total" model="ir.ui.view">
+        <field name="name">account.move.form.balance.item.total</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_highlight')][@invisible='amount_total == 0']" position="replace">
+                <div class="oe_highlight"
+                     invisible="item_total_amount == 0"
+                     style="color:red; font-weight:bold; margin-top:10px;">
+                    Customer needs to pay the balance amount:
+                    <field name="item_total_amount" nolabel="1" readonly="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    
+    <record id="view_invoice_tree_submitted_fields" model="ir.ui.view">
+        <field name="name">account.invoice.tree.submitted.fields</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total_signed']" position="after">
+                <field name="submitted_to_customer" optional="show"/>
+                <field name="submitted_date" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_dc_number" model="ir.ui.view">
+        <field name="name">account.move.search.inherit.dc.number</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <field name="payment_reference" position="after">
+                <field name="selected_dc_id" string="DC Number"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="vpicktree_view_tree" model="ir.ui.view">
+            <field name="name">stock.picking.dc.tree.inherit.delivery</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.vpicktree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="before">
+                    <field name="dc_number" invisible= "picking_type_code != 'outgoing'"/>
+                   
+                </xpath>
+            </field>
+    </record>
+    
+
+    <record id="project_task_form_inherit_button" model="ir.ui.view">
+    <field name="name">project.task.form.inherit.button</field>
+    <field name="model">project.task</field>
+    <field name="inherit_id" ref="project.view_task_form2"/>
+    <field name="arch" type="xml">
+        <xpath expr="//div[contains(@class, 'oe_button_box')]" position="inside">
+            <button name="generate_zigma_pdf"
+                class="oe_stat_button"
+                icon="fa-print"
+                type="object"
+                help="Print Installation Report">
+                <div class="o_form_field o_stat_info">
+                    <span class="o_stat_text">Print Installation Report</span>
+                </div>
+            </button>
+            <button name="generate_zigma_snr_pdf"
+                class="oe_stat_button"
+                icon="fa-print"
+                type="object"
+                help="SNR Report">
+                <div class="o_form_field o_stat_info">
+                    <span class="o_stat_text">Print SNR Report</span>
+                </div>
+            </button>
+            <button name="generate_zigma_elcot_pdf"
+                class="oe_stat_button"
+                icon="fa-print"
+                type="object"
+                help="Elcot Report">
+                <div class="o_form_field o_stat_info">
+                    <span class="o_stat_text">Print Elcot Report</span>
+                </div>
+            </button>
+        </xpath>
+    </field>
+</record>
+
+
+
+
+    <!-- Custom list view for consignee address popup - shows full address columns -->
+    <record id="view_partner_consignee_address_list" model="ir.ui.view">
+        <field name="name">res.partner.consignee.address.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" string="Name"/>
+                <field name="street" string="Street"/>
+                <field name="street2" string="Street 2" optional="hide"/>
+                <field name="city" string="City"/>
+                <field name="state_id" string="State"/>
+                <field name="zip" string="PIN"/>
+                <field name="phone" string="Phone"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Add po_number to invoice tree view -->
+    <record id="view_invoice_tree_inherit_po_number" model="ir.ui.view">
+        <field name="name">account.invoice.tree.inherit.po.number</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="po_number" string="PO Number"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Add po_number to invoice search view -->
+    <record id="view_invoice_search_inherit_po_number" model="ir.ui.view">
+        <field name="name">account.invoice.search.inherit.po.number</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_reference']" position="after">
+                <field name="po_number" string="PO Number"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

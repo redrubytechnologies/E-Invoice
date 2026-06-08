@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice - {{ in_no }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 10mm;
+            height: auto;
+            margin-bottom: 263px;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12px;
+            margin: 0;
+            padding: 0;
+        }
+        .vertical-line{
+            margin-bottom: 1px;
+        }
+        .main-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid black;
+            margin-bottom: 0;
+        }
+
+        .main-table th,
+        .main-table td {
+            border: 1px solid rgb(255, 255, 255);
+            padding: 4px;
+            text-align: left;
+        }
+
+        .header {
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 5px;
+            background-color: #fff;
+        }
+
+        .company-logo {
+            float: left;
+            width: 80px;
+            margin-right: 10px;
+            background-color: #fff;
+        }
+
+        .company-name {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+            background-color: #fff;
+        }
+
+        .company-details {
+            font-size: 12px;
+            margin-bottom: 19px;
+            line-height: 1.3;
+            background-color: #fff;
+        }
+        .company{
+            background-color: #fff;
+        }
+        .consignee-details {
+            vertical-align: top;
+            padding: 19px;
+            background-color: #ffffff;
+            
+        }
+
+        .dc-details {
+            text-align: left;
+            vertical-align: top;
+            width: 50%;
+            padding: 5px;
+            background-color: #fff;
+        }
+
+        .dc-details table td {
+            text-align: left;
+            padding-left: 1px;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            
+        }
+
+        .items-table thead {
+            display: table-header-group;
+            
+        }
+
+        .items-table th {
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+            font-size: 12px;
+            border: 1px solid black;
+            
+            
+        }
+
+        .items-table td {
+            text-align: center;
+            padding: 5px;
+            font-size: 12px;
+            border-left: 1px solid black;
+            border-right: 1px solid black;
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+            font-family: "Times New Roman", Times, serif;
+            
+            /* Enhanced text wrapping properties */
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+            hyphens: auto;
+            vertical-align: top;
+        }
+
+        /* Description column styling (2nd column) - Enhanced wrapping */
+        /* .items-table td:nth-child(2) {
+            text-align: left;
+            line-height: 1.2;
+            padding: 3px 5px; */
+            /* Force strict width compliance */
+            /* max-width: 0; */
+            /* width: 42%; For IGST */
+            /* word-break: break-word;
+            overflow-wrap: anywhere;
+            white-space: normal;
+            hyphens: auto;
+        } */
+        .items-table td:nth-child(2) {
+            text-align: left;
+            line-height: 1.2;
+            padding: 3px 5px;
+            max-width: 0;
+            width: 37%;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            white-space: normal;
+            hyphens: auto;
+        }
+
+/* HSN/SAC column styling (3rd column) */
+.items-table td:nth-child(3) {
+    /* Force break anywhere needed for numbers/codes */
+    word-break: break-all;
+    /* Add a small right padding to prevent text touching border */
+    padding-right: 2px;
+}
+
+/* Add this to your selector that sets column widths */
+.items-table th:nth-child(3) {
+    /* Ensure width is properly maintained */
+    width: 9%;
+    min-width: 60px; /* Minimum width to prevent extreme narrowing */
+}
+
+
+        .right {
+            text-align: right;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            border: 1px solid rgb(255, 255, 255);
+            padding-top: 0px;
+            padding-bottom: 0px;
+            margin-bottom: -183px;
+            margin-left: 0px;
+        }
+
+        .footer table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .footer table td {
+            border: none;
+        }
+
+        .items-table tbody tr td {
+            position: relative;
+        }
+
+        .vertical-line {
+            position: fixed;
+            top: 0;
+            bottom: -70px;
+            width: 1px;
+            background-color: black;
+            z-index: -1;
+        }
+        
+        .foot-row {
+            position: absolute;
+            bottom: 0;
+            width: 99.4%;
+            background-color: #fff;
+            margin-bottom: -70px;
+            margin-left: -3px;
+            font-family: "Times New Roman", Times, serif;
+        }
+         /* .terms {
+        margin-top: 133px;
+        border: 1px solid black; 
+        border-bottom: none;
+        padding: 10px; 
+        height: 133px; 
+        position: fixed;
+        width: 97.2%;
+        } 
+        
+
+         .terms-columns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    gap: 20px; 
+} 
+
+ .terms-col {
+    width: 48%;
+}
+
+
+        .terms strong {
+            display: block;
+            font-size: 16px; 
+            margin-bottom: 10px; 
+            top: 1px; 
+        }  */
+
+        .terms {
+    margin-top: -165px;
+    border: 1px solid black;
+    border-bottom: none;
+    padding: 10px;
+    height: 133px;
+    width: 97.2%;
+    margin-left: -1.2px;
+    margin-bottom: 10px;
+}
+
+.terms strong {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.terms-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.terms-table td {
+    padding: 2px 8px;
+    vertical-align: top;
+    width: 50%;
+}
+
+
+
+    </style>
+</head>
+
+<body>
+    {% if is_igst %}
+   
+    <div class="vertical-line" style="left: 0mm; z-index: 1;"></div> 
+    <div class="vertical-line" style="left: 10mm;"></div>   
+    <div class="vertical-line" style="left: 76mm;"></div> 
+    <div class="vertical-line" style="left: 98mm;"></div>   
+    <div class="vertical-line" style="left: 108mm;"></div>   
+    <div class="vertical-line" style="left: 132mm;"></div>  
+    <div class="vertical-line" style="left: 143mm;"></div>   
+    <div class="vertical-line" style="left: 166.6mm;"></div>   
+    <div class="vertical-line" style="left: 100%; z-index: 1;"></div>
+    {% else %}
+  
+    <div class="vertical-line" style="left: 0mm; z-index: 1;"></div> 
+    <div class="vertical-line" style="left: 9mm; "></div>   
+    <div class="vertical-line" style="left: 72mm;"></div> 
+    <div class="vertical-line" style="left: 90.5mm;"></div>   
+    <div class="vertical-line" style="left: 100mm;"></div>   
+    <div class="vertical-line" style="left: 119.2mm;"></div>  
+    <div class="vertical-line" style="left: 126.5mm;"></div>   
+    <div class="vertical-line" style="left: 146.4mm;"></div> 
+    <div class="vertical-line" style="left: 154mm;"></div>  
+    <div class="vertical-line" style="left: 172.5mm;"></div>   
+    <div class="vertical-line" style="left: 100%; z-index: 1;"></div>
+    {% endif %}
+    
+    <table class="main-table">
+        <tr>
+            <td colspan="2" style="padding: 0;">
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <td colspan="{% if is_igst %}8{% else %}10{% endif %}" class="header" style="border-top: 1px solid black; border-left: none; border-bottom: 1px solid black; border-right:none">
+                                <h2 style="margin: 0;">Tax Invoice</h2>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="{% if is_igst %}8{% else %}10{% endif %}" class="company" style=" border-bottom: 1px solid black;border-right:none;">
+                              <div style="display: flex; align-items: flex-start; justify-content: space-between; text-align: left;">
+                                <div style="display: flex; align-items: stretch; width: 100%;">
+
+                                    <div style="width: 60%; display: flex; align-items: flex-start;">
+                                      <div style="width: 80px; height: 80px; margin-right: 15px;">
+                                        <img class = "company-logo" src="data:image/png;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDE1MCAxNTAiIGZpbGw9
+                                        Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIx
+                                        NTAiIGhlaWdodD0iMTUwIiByeD0iNSIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTMzLjU3MSA2
+                                        MS4zOTk5QzI5LjU2OTQgNjUuNzcwMyAyNy40MzExIDY5LjU2NjYgMjUuNjU5NCA3NS4zNDA3QzI0
+                                        Ljg5NTcgNzcuODI4OSAyNC4xNzU1IDc4LjY3MDUgMjQuMDIyOCA4NC42MzZDMjMuODM5NSA5Mi41
+                                        Nzk0IDI0Ljc3MzYgOTUuMDIzNiAyNi42MzY5IDEwMC43MDJDMjguODM2MiAxMDcuNDk3IDMxLjMx
+                                        MDUgMTExLjYxMiAzNS45NTM2IDExNi4zOTdDMzkuMDY5MyAxMTkuNTg3IDQyLjA2MjkgMTIxLjcy
+                                        NSA0NC45MDM3IDEyMi44MDlDNDYuNzM2NSAxMjMuNTQzIDQ3LjUzMDcgMTIzLjYzOSA1MC41NTQ4
+                                        IDEyMy42MzlDNTMuNjcwNiAxMjMuNjM5IDU0LjQwMzcgMTIzLjUxMSA1Ni45Njk2IDEyMi42MThD
+                                        NjEuNzA0MyAxMjAuOTU5IDY3LjMyNDkgMTE3Ljc2OSA2NS40OTIxIDExNy43NjlDNjQuMzkyNCAx
+                                        MTcuNzY5IDU1LjUwMzQgMTEzLjcxOCA1MS43MTU2IDExMS40ODVDNDkuMzk0MSAxMTAuMTEzIDQ4
+                                        LjIwMjcgMTA5LjEyNCA0Ni4wMDM0IDEwNi43NjNDNDMuNTU5NyAxMDQuMTE1IDQwLjE5OTYgOTku
+                                        NDI2IDQwLjUzNTYgOTkuMTA3QzQwLjU5NjcgOTkuMDQzMiA0MS42OTYzIDk5LjkzNjQgNDIuOTQ4
+                                        NyAxMDEuMTE3QzUxLjk2IDEwOS41MzkgNTcuNDg4OSAxMTIuODU2IDY0LjIzOTcgMTEzLjc4MUM2
+                                        Ny42MzAzIDExNC4yNiA3NS4wODM3IDExNC40MTkgNzcuNTU3OSAxMTQuMDY5TDc4Ljk2MzEgMTEz
+                                        Ljg0NVYxMTIuMTIzVjExMC4zNjhMNzcuODMyOSAxMTAuNTU5Qzc1LjI2NyAxMTAuOTc0IDcyLjAy
+                                        OSAxMTEuMTM0IDcxLjg3NjMgMTEwLjg3OEM3MS43ODQ3IDExMC43MTkgNzEuNjAxNCAxMDkuNTA3
+                                        IDcxLjUwOTcgMTA4LjE5OUM3MS4xNzM3IDEwNC40MDMgNzAuMTk2MiAxMDAuMzE5IDY5LjE4ODIg
+                                        OTguNTAwOUM2Ny4wMTk0IDk0LjQ4MTMgNjMuNzUwOSA5MS45OTMgNTQuMDY3NyA4Ni45MjA4QzQy
+                                        LjgyNjYgODEuMDE5MSA0MC4xNjkgNzkuMTA1IDM3LjkwODYgNzUuMTQ5M0MzNi4wNDUyIDcxLjgz
+                                        MTUgMzUuNDY0OCA2OS4yMTU2IDM1LjcwOTIgNjUuMDM2NkMzNS44MDA5IDYzLjI1MDEgMzUuOTUz
+                                        NiA2MS4xNzY2IDM2LjA3NTggNjAuNDEwOUMzNi4xOTggNTkuNjEzNCAzNi4xMzY5IDU5LjA3MTEg
+                                        MzUuOTUzNiA1OS4wNzExQzM1LjgwMDkgNTkuMDcxMSAzNC43MzE3IDYwLjEyMzggMzMuNTcxIDYx
+                                        LjM5OTlaIiBmaWxsPSIjMkYxRjUwIi8+CjxwYXRoIGQ9Ik0xMDguMDcxIDUyLjY4N0MxMDYuNzkg
+                                        NDYuNzg5OSAxMDQuOTM5IDQyLjgzMjUgMTAxLjMwNiAzOC4xMDI3Qzk5Ljc0MTEgMzYuMDY0MyA5
+                                        OS40NjY2IDM0Ljk3MjYgOTQuNzg3NiAzMS41NDdDODguNTQ2MiAyNy4wMDMxIDg2LjA3ODkgMjYu
+                                        NDY3NSA4MC41MTY0IDI0Ljk1NjFDNzMuODc2OSAyMy4xMjEgNjkuMjI1MyAyMy4wMDQ0IDYyLjg0
+                                        MTggMjQuNDA2OEM1OC41NzQ5IDI1LjM1OTUgNTUuMjE2IDI2Ljc4NjggNTIuNzgyIDI4LjY2MjFD
+                                        NTEuMTg0NSAyOS44NTMyIDUwLjY2OTcgMzAuNDkyMSA0OS4wMDA2IDMzLjEyNTZDNDcuMjgwOSAz
+                                        NS44MzkgNDYuOTc4MiAzNi41NDc5IDQ2LjI3NTIgMzkuMjc1NUM0NC45ODY1IDQ0LjMxNDMgNDQu
+                                        NDMxNSA1MC45Njk4IDQ1LjQ0MzEgNDkuMzczN0M0Ni4wNTAxIDQ4LjQxNiA1NC4xOTEyIDQyLjkx
+                                        MSA1OC4wNjQ5IDQwLjg0NDlDNjAuNDQxNiAzOS41ODAzIDYxLjg4ODcgMzkuMDg4NyA2NC45ODc2
+                                        IDM4LjQ3NjNDNjguNDUwNiAzNy44MDk1IDc0LjA0OTYgMzcuNDcxNiA3NC4xMTg4IDM3Ljk0MDND
+                                        NzQuMTM2MSAzOC4wMjg3IDcyLjgxNTkgMzguNDkzNCA3MS4xODIyIDM4LjkzMjZDNTkuNDgzOCA0
+                                        Mi4xMzE4IDUzLjc4MzEgNDUuMTE1NiA0OS4zMTg0IDUwLjQ4NEM0Ny4wNjQ5IDUzLjE3MjcgNDIu
+                                        ODIzNyA1OS41NzU1IDQxLjczODMgNjEuOTIzOUw0MS4xNDExIDYzLjI3MDhMNDIuNTE2NiA2NC4y
+                                        MjE2TDQzLjkxNzUgNjUuMTlMNDQuMzg4NSA2NC4xMDAxQzQ1LjQ3MzYgNjEuNjM2NyA0Ny4xMzM0
+                                        IDU4LjcyODggNDcuNDIxNCA1OC43MzY3QzQ3LjU5OTQgNTguNzQ0OSA0OC42Njg1IDU5LjI1NDQg
+                                        NDkuNzYzNCA1OS44OTY1QzUyLjk4MDEgNjEuNjk5MiA1Ni43ODAxIDYzLjEwMTYgNTguNzg4NCA2
+                                        My4yMjc0QzYzLjE5NDkgNjMuNTU3MiA2Ni45ODU3IDYyLjA4NDIgNzYuMzgwNCA1Ni40NTFDODcu
+                                        Mjk3MiA0OS45MTg4IDkwLjI5MjMgNDguNjYwOSA5NC42OTg1IDQ4Ljg3NTdDOTguMzc2MSA0OS4w
+                                        ODQxIDEwMC43ODUgNTAuMDIyNSAxMDMuOTg3IDUyLjU0MTlDMTA1LjM2MyA1My42MDc3IDEwNi45
+                                        MzQgNTQuODg1MiAxMDcuNDc4IDU1LjQxNDJDMTA4LjA0OCA1NS45NjA4IDEwOC41MTQgNTYuMjA2
+                                        OSAxMDguNjE2IDU2LjA0NzNDMTA4LjcgNTUuOTE0MyAxMDguNDQ5IDU0LjQwMjIgMTA4LjA3MSA1
+                                        Mi42ODdaIiBmaWxsPSIjQTQyQTI1Ii8+CjxwYXRoIGQ9Ik04MC43OTI1IDEyNS43NjJDODYuNDI5
+                                        MyAxMjcuMTQ0IDkwLjY0NjYgMTI3LjE0MSA5Ni4zMDk2IDEyNS44MDVDOTguNzUwMiAxMjUuMjI5
+                                        IDk5LjgxMDEgMTI1LjQ1IDEwNC44MDkgMTIyLjU2QzExMS40NTYgMTE4LjY5MyAxMTIuOTk5IDEx
+                                        Ni42MTIgMTE2LjczOCAxMTIuMDU0QzEyMS4yMjggMTA2LjYyNiAxMjMuMzY3IDEwMi4zMTEgMTI0
+                                        Ljk1OSA5NS43MDQyQzEyNi4wMDkgOTEuMjgxNSAxMjYuMjUzIDg3LjUwMyAxMjUuNzA2IDg0LjM5
+                                        NjJDMTI1LjM4MSA4Mi4zNzQ2IDEyNS4wNTcgODEuNjExMyAxMjMuNTIyIDc4Ljg5MDFDMTIxLjk0
+                                        MSA3Ni4wODY1IDEyMS40NjQgNzUuNDkxNiAxMTkuNDI0IDczLjYzNkMxMTUuNjUzIDcwLjIxNzUg
+                                        MTEwLjE2OCA2Ni43NzkgMTExLjA5OCA2OC40MjgyQzExMS42NTYgNjkuNDE3NyAxMTIuODI1IDc5
+                                        LjQ3MjcgMTEyLjkwNSA4NC4wMTQ0QzExMi45NTIgODYuNzk5NiAxMTIuNzQxIDg4LjM3MzUgMTEx
+                                        LjkwOSA5MS41NTA3QzExMC45NjUgOTUuMDkzNSAxMDguODAxIDEwMC40OTcgMTA4LjM2OCAxMDAu
+                                        MzU3QzEwOC4yODQgMTAwLjMzNCAxMDguNDYzIDk4Ljg5MTMgMTA4LjgwMSA5Ny4xNjUyQzExMS4x
+                                        NzYgODQuNzgyMiAxMTEuMTA3IDc4LjEyMzIgMTA4LjQ0NCA3MS41NzlDMTA3LjExOCA2OC4yODUx
+                                        IDEwMy40NjcgNjEuNDk3NCAxMDEuOTIxIDU5LjQ0OUwxMDEuMDI0IDU4LjI5OEw5OS42MDI3IDU5
+                                        LjE3MjNMOTguMTU1MSA2MC4wNjI4TDk4Ljg4NjcgNjAuOTgyN0MxMDAuNTMxIDYzLjA4MTEgMTAy
+                                        LjMwNiA2NS45MTM3IDEwMi4xNzMgNjYuMTgwN0MxMDIuMDg4IDY2LjM0NDEgMTAxLjE4MSA2Ny4x
+                                        MjQzIDEwMC4xNDggNjcuODcwNkM5Ny4xODY3IDcwLjA5OTcgOTQuMzEzOSA3My4wNTE3IDkzLjMy
+                                        NTMgNzQuODgxN0M5MS4xMDk3IDc4Ljg3MzMgOTAuNzE1NyA4My4wNzczIDkxLjQ0NTQgOTQuMzY1
+                                        QzkyLjI4MTYgMTA3LjQ3NiA5Mi4wNTEyIDExMC44MzggODkuOTM0OCAxMTQuODhDODguMTQzMyAx
+                                        MTguMjQxIDg2LjI3OTYgMTIwLjA5MSA4Mi43MDc3IDEyMS45OTJDODEuMTg3MyAxMjIuODE2IDc5
+                                        LjM5OSAxMjMuNzMxIDc4LjcwNTMgMTI0LjAxQzc3Ljk4NTMgMTI0LjMwNCA3Ny41Njg5IDEyNC42
+                                        MzUgNzcuNjYxOSAxMjQuOEM3Ny43Mzk0IDEyNC45MzcgNzkuMTUwNiAxMjUuMzY1IDgwLjc5MjUg
+                                        MTI1Ljc2MloiIGZpbGw9IiMwMDcwQUMiLz4KPC9zdmc+Cg==
+                                        
+                                        " style="height: 80px; width: 80px;"/>          
+                                         <div style="font-weight: bold; font-size: 16px;margin-top: 80px; margin-left: 15px;">ZIGMA</div>                            </div>
+
+
+
+
+                                      <div style="text-align: left;">
+                                        <div style="font-weight: bold;">THE ZIGMA TECHNOLOGIES INDIA (P) LIMITED</div>
+                                        <div style="font-size: 12px;">
+                                          <strong>Warehouse :</strong> No.T.S.69, First Floor, SIDCO Industrial Estate Guindy,
+                                                Ekkattuthangal Chennai,Tamil Nadu - 600032<br>
+                                          <strong>Head Office:</strong> Amara Complex, 747, S.K.C Road,<br>Erode – 638 001<br>
+                                          <strong>GSTIN:</strong> 33AACCT0611K1ZQ, <strong>PAN No:</strong> AACCT0611K<br>
+                                          <strong>Email:</strong> info@zigmaindia.com<br>
+                                          <strong>Web:</strong> www.zigmaindia.com<br>
+                                          <strong>Ph:</strong> 0424-2263507, 2261068
+                                        </div>
+                                      </div>
+                                    </div>
+                                  
+                                    <!-- Vertical Divider -->
+                                    <div style="width: 1px; background-color: #000000;  height: 145px; margin-top: -6px; margin-bottom: -10px; "></div>
+                                  
+                                    <!-- Right Section: Invoice Details -->
+                                    <div style="width: 45%; font-size: 12px; text-align: left;">
+                                        <div style=" max-width: 500px;">
+                                            <div style="padding: 2px 0; display: flex; width: 100%; box-sizing: border-box;">
+                                                <div style="width: 90px; font-weight: bold;margin-left:6px ; ">Invoice No </div>
+                                                <div style="margin-left:-10px; margin-right:6px; font-weight: bold;">:</div>
+                                                <div style="text-align: left;">{{quotation_no}}</div>
+                                            </div>
+                                              
+                                          
+                                            <div style="display: flex; text-align: left;">
+                                              <div style="width: 90px; font-weight: bold;margin-left: 6px;">Invoice Date </div>
+                                              <div style="margin-left:-10px; margin-right:6px; font-weight: bold;">:</div>
+                                              <div style="margin-right: 45px;">{{date_order}}</div>
+                                            </div>
+                                          
+                                            <div style="padding: 2px 0; display: flex;">
+                                              <div style="width: 90px; min-width: 90px; font-weight: bold;margin-left: 6px;">PO No </div>
+                                              <div style="margin-left:-10px; margin-right:6px; font-weight: bold;">:</div>
+                                              <div style="margin-left: 0px;">{{po_no}}</div>
+                                            </div>
+                                          
+                                            <div style="padding: 2px 0; display: flex;">
+                                              <div style="width: 90px; font-weight: bold;margin-left: 6px;">PO Date </div>
+                                              <div style="margin-left:-10px; margin-right:6px; font-weight: bold;">:</div>
+                                              <div style="margin-right: 30px;">{{po_date}}</div>
+                                            </div>
+                                          
+                                            <div style="padding: 2px 0; display: flex;">
+                                              <div style="width: 90px; font-weight: bold;margin-left: 6px;">DC No </div>
+                                              <div style="margin-left:-10px; margin-right:6px; font-weight: bold;">:</div>
+                                              <div style="margin-right: 60px;">{{dc_no}}</div>
+                                            </div>
+                                          
+                                            <div style="padding: 2px 0; display: flex;">
+                                              <div style="width: 200px; font-weight: bold;margin-left: 6px;">DC Date </div>
+                                              <div style="margin-left:-10px; margin-right:6px; font-weight: bold;">:</div>
+                                              <div style="margin-right: 165px;">{{due_date}}</div>
+                                            </div>
+                                          </div>
+                                          
+                                    </div>
+                                  </div>
+                            </td>
+                          </tr>
+                          
+                          
+
+                          <tr style="background-color: white; z-index: 100;">
+                            <td colspan="10" style="padding: 0; border-bottom: 1px solid black; border-left: none;border-right:none">
+                              <div style="display: flex; width: 100%; font-size: 13px;">
+                                
+                                <!-- Left Block -->
+                                <!-- <div style="flex: 1.24; padding: 10px; border-right: 1px solid black;text-align: left;font-size: 12px;">
+                                  <strong>Consignee Address :</strong><br>
+                                  {{contact_company}}<br>{{address1}} {{address2}}<br>{{city}} {{zip}}<br>
+                                  <strong>Contact Person :</strong> {{consignee}}<br>
+                                  <strong>Mobile No:</strong> {{phone}}
+                                </div> -->
+                                <!-- Left Block -->
+                                <div style="flex: 1.24; padding: 10px; border-right: 1px solid black;text-align: left;font-size: 12px;">
+                                  <strong>Consignee Address :</strong><br>
+                                  {% if customer_title %}{{customer_title}}<br>{% endif %}
+                                  {{contact_company}}<br>{{address1}} {{address2}}<br>{{city}} {{zip}}, {{state}}, {{country}} <br>
+                                  <strong>Contact Person :</strong> {{consignee}}<br>
+                                  <strong>Mobile No:</strong> {{phone}}
+                                  <br><strong>GSTIN :</strong> {{consignee_gstin|default('UNREGISTERED', true)}}
+                                </div>
+                          
+                                <!-- Right Block -->
+                                <!-- <div style="flex: 1; padding: 10px 10px 10px 10px;text-align: left;font-size: 12px;">
+                                  <strong>Billing Address :</strong><br>
+                                  {{ billing_address }} <br>
+                                  {{ba}} {{ba2}}<br>
+                                  {{bc}} {{bz}}
+                                  <br> -->
+                                  <div style="flex: 1; padding: 10px 10px 10px 10px;text-align: left;font-size: 12px;">
+                                  <strong>Billing Address :</strong><br>
+                                  {{ billing_address }} <br>
+                                  {{ba}} {{ba2}}<br>
+                                  {{bc}} {{bz}}, {{billing_state}}, {{billing_country}}
+                                  <br>
+                                  
+                                  <br>
+                                  <strong style="font-size: 12px;">GSTIN :</strong> {{bill_vat|default('UNREGISTERED', true)}}
+                                </div>
+                          
+                              </div>
+                            </td>
+                          </tr>
+                          
+                  
+                          {% if is_igst %}
+                        <colgroup>
+  <col style="width: 4%">    <!-- S.No -->
+  <col style="width: 38%">   <!-- Description -->
+  <col style="width: 9%">    <!-- HSN/SAC -->
+  <col style="width: 5%">    <!-- Qty -->
+  <col style="width: 12%">   <!-- Rate -->
+  <col style="width: 6%">    <!-- IGST % -->
+  <col style="width: 13%">   <!-- IGST Amount -->
+  <col style="width: 13%">   <!-- Total Amount -->
+  </colgroup>
+
+                          <tr>
+                              <th style=" border: none;">S.No</th>
+                              <th style=" border: none;">Description of Goods</th>
+                              <th style=" border: none; text-align: center;">HSN/SAC</th>
+                              <th style=" border: none;">Qty</th>
+                              <th style=" border-left: none; border-bottom: none;">Rate in Rs</th>
+                              <th colspan="2" style="width: 16%; background-color: #fff; border-right: none; border-left: none;">IGST</th>
+                              <th style=" border-bottom: none; border-left: none; border-right: none;border-bottom: none;">Amount in Rs</th>
+                          </tr>
+                          <tr>
+                              <th colspan="5" style="border-right: none; border-left: none; border-top: none;"></th>
+                              <th style=" border-right: none; border-left: none;">%</th>
+                              <th style=" border-left: none; border-right: none;">Amount</th>
+                              <th style="border-right: none;border-top: none; border-left: none;"></th>
+                          </tr>
+                          {% else %}
+                   <col style="width: 4%">    <!-- S.No -->
+  <col style="width: 37%">   <!-- Description -->
+  <col style="width: 8%">    <!-- HSN/SAC -->
+  <col style="width: 5%">    <!-- Qty -->
+  <col style="width: 10%">   <!-- Rate -->
+  <col style="width: 5%">    <!-- CGST % -->
+  <col style="width: 9%">   <!-- CGST Amount -->
+  <col style="width: 5%">    <!-- SGST % -->
+  <col style="width: 9%">   <!-- SGST Amount -->
+  <col style="width: 8%">   <!-- Total Amount -->
+</colgroup>
+                          <tr>
+                              <th style="width: 4%; border: none;">S.No</th>
+                              <th style="width: 37%; border: none;">Description of Goods</th>
+                              <th style="width: 8%; border: none;">HSN/SAC</th>
+                              <th style="width: 5%; border: none;">Qty</th>
+                              <th style="width: 10%; border-left: none; border-bottom: none;">Rate in Rs</th>
+                              <th colspan="2" style="width: 12%; background-color: #fff; border-left: none;border-left: none;">CGST</th>
+                              <th colspan="2" style="width: 12%; background-color: #fff; border-left: none;">SGST</th>
+                              <th style="width: 10%; border-bottom: none; border-left: none; border-right: none; border-bottom:none;">Amount in Rs</th>
+                          </tr>
+                          <tr>
+                              <th colspan="5" style="border-right: none; border-left: none; border-top: none;"></th>
+                              <th style="width: 3%; border-right: none; border-left: none;">%</th>
+                              <th style="width: 9%; border-left: none; border-right: none;">Amount</th>
+                              <th style="width: 3%; border-right: none;border-left: none; ">%</th>
+                              <th style="width: 9%; border-right: none;border-left: none; ">Amount</th>
+                              <th style="border-right: none; border-top: none;"></th>
+                          </tr>
+                          {% endif %}
+                      </thead>
+                    <tbody>
+                      {% for item_data in items_with_lots %}
+                        <tr class="no-row" style="border-left: none; border-bottom: none;">
+                            <!-- <td style="border: none;">{{ loop.index }}</td>
+                            <td style="border: none;">
+                                {{ item_data.item.description }}
+                                {% if item_data.lot_numbers %}
+                                    <br><br><span style="font-size:12px;"><strong>S/N :</strong> {{ item_data.lot_numbers|join(', ') }}</span>
+                                {% endif %}
+                            </td>                            
+                            <td style="text-align: center; border: none;">{{ item_data.item.hsn_code }}</td>
+
+                            <td style="border: none;">{{ item_data.item.order_qty }} </td> -->
+                            <!-- <td class="right" style="border: none;">{{ "%.2f"|format(item_data.item.price_subtotal) }}</td> -->
+                             <!-- <td class="right" style="border: none;">{{ "%.2f"|format(item_data.item.price_unit) }}</td> -->
+
+                            <td style="border: none; min-width: 3ch; max-width: 3ch;">{{ loop.index }}</td>
+                            <!-- <td style="border: none; min-width: 26ch; max-width: 26ch;"> -->
+                                <td style="border: none; min-width: 26ch; max-width: 26ch;font-size: 12px;">
+                                {{ item_data.item.description }}
+                                {% if item_data.lot_numbers %}
+                                    <br><br><span style="font-size:12px;"><strong>S/N :</strong> {{ item_data.lot_numbers|join(', ') }}</span>
+                                {% endif %}
+                            </td>                            
+                            <td style="text-align: center; border: none; min-width: 4ch; max-width: 4ch;">{{ item_data.item.hsn_code }}</td>
+                            <td style="border: none; min-width: 5ch; max-width: 5ch;">{{ item_data.item.order_qty }} </td>
+                            <td class="right" style="border: none; min-width: 9ch; max-width: 9ch;">{{ "%.2f"|format(item_data.item.price_unit) }}</td>
+                            {% if is_igst %}
+                     
+                            <!-- <td style="border: none;">{{ item_data.item.igst_rate|default(18) }}</td>
+                            <td class="right" style="border: none;">{{ "%.2f"|format(item_data.item.igst_amount) }}</td> -->
+                            <td style="border: none; min-width: 3ch; max-width: 3ch;">{{ item_data.item.igst_rate|default(18) }}</td>
+                            <td class="right" style="border: none; min-width: 10ch; max-width: 10ch;">{{ "%.2f"|format(item_data.item.igst_amount) }}</td>
+                            {% else %}
+                          
+                            <!-- <td style="border: none;">{{ item_data.item.cgst_rate|default(9) }}</td>
+                            <td class="right" style="border: none;">{{ "%.2f"|format(item_data.item.cgst_amount) }}</td>
+                            <td style="border: none;">{{ item_data.item.sgst_rate|default(9) }}</td>
+                            <td class="right" style="border: none;">{{ "%.2f"|format(item_data.item.sgst_amount) }}</td> -->
+                            <td style="border: none; min-width: 3ch; max-width: 3ch;">{{ item_data.item.cgst_rate|default(9) }}</td>
+                            <td class="right" style="border: none; min-width: 9ch; max-width: 9ch;">{{ "%.2f"|format(item_data.item.cgst_amount) }}</td>
+                            <td style="border: none; min-width: 3ch; max-width: 3ch;">{{ item_data.item.sgst_rate|default(9) }}</td>
+                            <td class="right" style="border: none; min-width: 9ch; max-width: 9ch;">{{ "%.2f"|format(item_data.item.sgst_amount) }}</td>
+                            {% endif %}
+                            <!-- <td class="right" style="border: none;">{{ "%.2f"|format(item_data.item.price_subtotal) }}</td> -->
+                            <td class="right" style="border: none; min-width: 9ch; max-width: 9ch;">{{ "%.2f"|format(item_data.item.price_subtotal) }}</td>
+                        </tr>
+                        {% endfor %}
+                        
+                         <tr >
+                            <table class="foot-row">
+                                {% if is_igst %}
+                       
+                                <tr>
+                                    <td colspan="5" class="right bold" style="width: 74%; text-align: right; border-top: 1px solid black; border-right: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black;">Total:</td>
+                                    <td colspan="2" class="right bold" style="width: 16%; text-align: right; border-right: 1px solid black; border-bottom: 1px solid black;  border-top: 1px solid black; ">{{ "%.2f"|format(total_igst) }}</td>
+                                    <td colspan="1" class="right bold" style="width: 11%; text-align: right; border-right: 1px solid black; border-bottom: 1px solid black; border-right:1px solid #fff;  border-top: 1px solid black; ">{{ "%.2f"|format(item_untaxed_amount) }}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" rowspan="2" class="right bold" style="width: 45%; text-align: left; font-size: 12px;  ">Amount (In Words)<br>{{ amount_in_words }}</td>
+                                    <td colspan="3"></td>
+                                    <td colspan="2" class="right bold" style="width: 16%; text-align: right; border-right: 1px solid rgb(0, 0, 0);">Tax Value Amount</td>
+                                    <td colspan="1" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black; border-right:1px solid #fff; border-bottom: 1px solid black;">{{ "%.2f"|format(amount_tax) }}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3"></td>
+                                    <td colspan="2" class="right bold" style="width: 16%; text-align: right; border-right: 1px solid black;">Total Amount</td>
+                                    <td colspan="1" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black; border-right:1px solid #fff;">{{ "%.2f"|format(amount_totals) }}</td>
+                                </tr>
+                                {% if enable_round_off %}Total Amount
+                                <tr>
+                                    <td colspan="5"></td>
+                                    <td colspan="2" class="right bold" style="width: 16%; text-align: right; border-right: 1px solid black;">Rounded Total Amount</td>
+                                    <td colspan="1" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black; border-right:1px solid #fff;">{{ "%.2f"|format(round_off_amount) }}</td>
+                                </tr>
+                                {% endif %}
+                                {% else %}
+                               
+                                <tr>
+                                    <td colspan="5" class="right bold" style="width: 70%; border-top: 1px solid black; text-align: right; border-right: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black;">Total:</td>
+                                    <td colspan="2" class="right bold" style="width: 9%;  border-top: 1px solid black; text-align: right; border-right: 1px solid black; border-bottom: 1px solid black;">{{ "%.2f"|format(total_cgst) }}</td>
+                                    <td colspan="2" class="right bold" style="width: 12.2%;  border-top: 1px solid black;  text-align: right; border-right: 1px solid black; border-bottom: 1px solid black;">{{ "%.2f"|format(total_sgst) }}</td>
+                                    <td colspan="2" class="right bold" style="width: 12.6%;  border-top: 1px solid black; text-align: right; border-right: 1px solid black; border-bottom: 1px solid black; border-right:1px solid #fff;">{{ "%.2f"|format(item_untaxed_amount) }}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" rowspan="2" class="right bold" style="width: 45%; text-align: left;padding-bottom: -400px; border-left: 1px solid black; font-size: 12px;">Amount (In Words)<br>{{ amount_in_words }}</td>
+                                    <td colspan="4"></td>
+                                    <td colspan="3" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black;">Tax Value Amount</td>
+                                    <td colspan="2" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black; border-right:1px solid #fff; border-bottom: 1px solid black;">{{ "%.2f"|format(amount_tax) }}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"></td>
+                                    <td colspan="3" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black;">Total Amount</td>
+                                    <td colspan="2" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black; border-right:1px solid #fff;">{{ "%.2f"|format(amount_totals) }}</td>
+                                </tr>
+                                {% if enable_round_off %}
+                                <tr>
+                                    <td colspan="6"></td>
+                                    <td colspan="3" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black;">Rounded Total Amount</td>
+                                    <td colspan="2" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black; border-right:1px solid #fff;">{{ "%.2f"|format(round_off_amount) }}</td>
+                                </tr>
+                                {% endif %}
+                                {% endif %}
+                                <tr>
+                                    <td colspan="11" style="text-align: left; font-size: 12px; padding: 5px; border-top: 1px solid black; border-left: 1px solid black;">
+                                        <strong>Related Deliveries ({{ delivery_count }}) :</strong>
+                                        {% if delivery_dc_numbers %}
+                                            {{ delivery_dc_numbers | join(', ') }}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                
+                            </table>
+                        </tr>
+                    </tbody>
+                    
+                </table>
+               
+                
+            </td>
+        </tr>
+      
+        
+        <tr>
+            <td colspan="2">
+              <div class="footer">
+                <!-- Declaration -->
+                <div style="border: 1px solid black; padding: 5px;">
+                  <strong>Declaration:</strong><br>
+                  We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct
+                </div>
+          
+                <!-- Bank Details and Signature -->
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid black; margin-top: -1px;">
+                  <tr>
+                    <td style="width: 50%; padding: 10px; border-right: 1px solid black; vertical-align: top;">
+                      <strong>Company's Bank Details</strong><br>
+                      <strong>Bank Name</strong> : Indian Overseas Bank<br>
+                      <strong>Account No.</strong> : 002502000004546<br>
+                      <strong>Branch & IFSC Code</strong> : Erode Main & IOBA0000025
+                    </td>
+                    <td style="width: 50%; padding: 8px 10px 6px 10px; text-align: center; vertical-align: top;">
+                      <strong>For The Zigma Technologies India (P) Limited</strong>
+                      {% if dsc_signed and dsc_sig_img %}
+                      <img src="data:image/png;base64,{{ dsc_sig_img }}"
+                           style="width:100%; height:36px; display:block; margin:1px 0 0 0;"/>
+                      {% endif %}
+                      <strong>Authorized Signatory</strong>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+          </tr>
+          
+    </table>
+    
+</body>
+</html>

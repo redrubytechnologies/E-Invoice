@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Installation - {{ in_no }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 10mm;
+            height: auto;
+            margin-bottom: 263px;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12px;
+            margin: 0;
+            padding: 0;
+        }
+        .vertical-line{
+            margin-bottom: 1px;
+        }
+        .main-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid black;
+            margin-bottom: 0;
+        }
+
+        .main-table th,
+        .main-table td {
+            
+            border: 1px solid rgb(255, 255, 255);
+            padding: 4px;
+            text-align: left;
+        }
+
+        .header {
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 5px;
+            background-color: #fff;
+        }
+
+        .company-logo {
+            float: left;
+            width: 80px;
+            margin-right: 10px;
+            background-color: #fff;
+        }
+
+        .company-name {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+            background-color: #fff;
+        }
+
+        .company-details {
+            font-size: 12px;
+            margin-bottom: 19px;
+            line-height: 1.3;
+            background-color: #fff;
+        }
+        .company{
+            background-color: #fff;
+        }
+        .consignee-details {
+            vertical-align: top;
+            padding: 19px;
+            background-color: #ffffff;
+            
+        }
+
+        .dc-details {
+            text-align: left;
+            vertical-align: top;
+            width: 50%;
+            padding: 5px;
+            background-color: #fff;
+        }
+
+        .dc-details table td {
+            text-align: left;
+            padding-left: 1px;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            
+        }
+
+        .items-table thead {
+            display: table-header-group;
+            
+        }
+
+        .items-table th {
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+            font-size: 12px;
+            border: 1px solid black;
+            
+            
+        }
+
+        .items-table td {
+    text-align: center;
+    padding: 5px;
+    font-size: 12px;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: none;
+    font-family: "Times New Roman", Times, serif;
+    
+    /* Base text wrapping properties */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    white-space: normal;
+    max-width: 100%;
+}
+
+/* Description column styling (2nd column) */
+/* .items-table td:nth-child(2) {
+    text-align: left;
+    line-height: 1.3;
+    word-wrap: break-word;
+
+    
+} */
+ .items-table td:nth-child(2) {
+    text-align: left;
+    line-height: 1.3;
+    
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    white-space: normal;
+
+    padding-right: 2px; /* prevents touching border */
+}
+
+/* HSN/SAC column styling (3rd column) */
+.items-table td:nth-child(3) {
+    /* Force break anywhere needed for numbers/codes */
+    word-break: break-all;
+    /* Add a small right padding to prevent text touching border */
+    padding-right: 2px;
+}
+
+/* Add this to your selector that sets column widths */
+.items-table th:nth-child(3) {
+    /* Ensure width is properly maintained */
+    width: 9%;
+    min-width: 60px; /* Minimum width to prevent extreme narrowing */
+}
+
+
+        .right {
+            text-align: right;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 99.9%;
+            border: 1px solid rgb(255, 255, 255);
+            padding-top: 0px;
+            padding-bottom: 0px;
+            margin-bottom: -209px;
+            margin-left: 0px;
+        }
+
+        .footer table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .footer table td {
+            border: none;
+        }
+
+        .items-table tbody tr td {
+            position: relative;
+        }
+
+        .vertical-line {
+            position: fixed;
+            top: 0;
+            bottom: -18px;
+            width: 1px;
+            background-color: black;
+            z-index: -1;
+        }
+        
+        .foot-row {
+            position: absolute;
+            bottom: 0;
+            width: 99.4%;
+            background-color: #fff;
+            margin-bottom: -70px;
+            margin-left: -3px;
+            font-family: "Times New Roman", Times, serif;
+        }
+         /* .terms {
+        margin-top: 133px;
+        border: 1px solid black; 
+        border-bottom: none;
+        padding: 10px; 
+        height: 133px; 
+        position: fixed;
+        width: 97.2%;
+        } 
+        
+
+         .terms-columns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    gap: 20px; 
+} 
+
+ .terms-col {
+    width: 48%;
+}
+
+
+        .terms strong {
+            display: block;
+            font-size: 16px; 
+            margin-bottom: 10px; 
+            top: 1px; 
+        }  */
+
+        .terms {
+    margin-top: -165px;
+    border: 1px solid black;
+    border-bottom: none;
+    padding: 10px;
+    height: 133px;
+    width: 97.2%;
+    margin-left: -1.2px;
+    margin-bottom: 10px;
+}
+
+.terms strong {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.terms-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.terms-table td {
+    padding: 2px 8px;
+    vertical-align: top;
+    width: 50%;
+}
+
+
+
+    </style>
+</head>
+
+<body>
+
+    <div class="vertical-line" style="left: 0.2mm;height: 228.5mm; "></div> 
+    <div class="vertical-line" style="left: 11mm; height: 228.5mm;"></div>   
+    <!-- <div class="vertical-line" style="left: 75mm;"></div>  -->
+    <div class="vertical-line" style="left: 101.4mm;height: 228.5mm;"></div>   
+    <!-- <div class="vertical-line" style="left: 104.6mm;"></div>    -->
+    <div class="vertical-line" style="left: 135mm;height: 228.5mm;"></div>  
+    <div class="vertical-line" style="left: 148mm;height: 228.5mm;"></div>   
+    <!-- <div class="vertical-line" style="left: 161.7mm;"></div>    -->
+    <div class="vertical-line" style="left: 189.5mm;height: 228.5mm; "></div>
+
+   
+    
+    
+    <table class="main-table">
+        <tr>
+            <td colspan="2" style="padding: 0;">
+                <table class="items-table">
+                    <thead>
+                        <!-- <tr>
+                            <td colspan="{% if is_igst %}8{% else %}10{% endif %}" class="header" style="border-top: 1px solid black; border-left: none; border-bottom: 1px solid black; border-right:none">
+                                <h2 style="margin: 0;">Tax Invoice</h2>
+                            </td>
+                        </tr> -->
+                        <tr>
+<td colspan="{% if is_igst %}8{% else %}10{% endif %}" class="company" 
+    style="width:100%; border-bottom: 1px solid rgb(0, 0, 0); border-right: 1px solid black; border-top: 1px solid black;border-left: 1px solid black;">
+                              <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 5px;">
+                                    <div style="font-size: 46px; font-weight: bold; font-family: 'Times New Roman', Times, serif;">
+                                        ELCOT
+                                    </div>
+                                    <div style="font-size: 24px; white-space: nowrap; padding-right: 200px;">
+                                        Installation Certificate
+                                    </div>
+                              </div>
+                            </td>
+                          </tr>
+                          
+                          
+
+                          <tr style="background-color: white; z-index: 100;">
+                            <td colspan="10" style="padding: 0; border-bottom: 1px solid black; border-left: none;border-right:none">
+                              <div style="display: flex; width: 100%; font-size: 12px;">
+                                
+                                <!-- Left Block -->
+                                <div style="flex: 1; padding: 10px; border-right: 1px solid black;text-align: left; border-left: 1px solid black;">
+                                  <strong>Billing Address :</strong><br>
+                                  {{ billing_name }}<br>
+                                  {{ billing_address }}<br>
+                                </div>
+
+                                <!-- Right Block -->
+                                <div style="flex: 1; padding: 10px 10px 10px 10px;text-align: left;border-right: 1px solid black;">
+                                  <strong>Consignee Address :</strong><br>
+                                  {{ consignee_name }}<br>
+                                  {{ consignee_address }}<br>
+                                  <strong>ContactPerson :</strong> {{ contact_person }}<br>
+                                  <strong>ContactNo :</strong> {{ contact_no }}<br>
+                                </div>
+                          
+                              </div>
+                            </td>
+                          </tr>
+                          <tr style="background-color: white; z-index: 100;">
+                            <td colspan="10" style="padding: 0; border-bottom: 1px solid black; border-left: none;border-right:none">
+                              <div style="display: flex; width: 100%; font-size: 13px;">
+                                
+                                <!-- Left Block -->
+                                <div style="flex: 1; padding: 10px; border-right: 1px solid black;text-align: left;border-left: 1px solid black;">
+                                  <div style="display:flex;"><strong style="white-space:nowrap;">PO No :&nbsp;</strong><span>{{ po_no }}</span></div><br>
+                                  <strong>PO Date :</strong> {{ po_date }}<br>
+                                </div>
+                          
+                                <!-- Right Block -->
+                                <div style="flex: 1; padding: 10px 10px 10px 10px;text-align: left;border-right: 1px solid black;">
+                                  <strong>DC No :</strong> {{ dc_no }}<br><br>
+
+                                  <strong>DC Date :</strong> {{ dc_date }}<br>
+                                </div>
+                          
+                              </div>
+                            </td>
+                          </tr>
+                  
+                 
+                        <tr>
+                            <th style="width: 2%; border-left: none; border-right: none;">S.No</th>
+                            <th style="width: 50%; border-top: none; border-bottom: none; border-right: none; border-left: none; text-align: center;">Installed Hardware</th>
+                            <th style="width: 18%; text-align: center; border-top: none; border-bottom: none; border-right: none; border-left: none; padding-right: 0;">Serial Number</th>
+                            <th style="width: 7%; border-top: none; border-bottom: none; border-right: none; border-left: none; text-align: center;">Qty</th>
+                            <th style="width: 24%; border-top: none; border-bottom: none; border-right: none; border-left: none; text-align: center;">Remarks</th>
+                        </tr>
+                        <tr>
+    <td colspan="10" style="border-top: 0.5px solid black; padding: 0;border-bottom: none;"></td>
+</tr>
+
+                        
+
+                        
+                    </thead>
+
+                    <tbody>
+                        {% for item in items %}
+                        <tr class="no-row">
+                            <td style="border-left: none; vertical-align: top;">{{ loop.index }}</td>
+                            <td style="border-left: none; border-top: none; border-right: none; border-bottom: none; vertical-align: top;">{{ item.description }}</td>
+                            <td style="border-left: none; border-top: none; border-right: none; border-bottom: none; vertical-align: top;">{{ item.hsn }}</td>
+                            <td style="border-left: none; border-top: none; border-right: none; border-bottom: none; vertical-align: top;">{{ item.qty }}</td>
+                            <td class="right" style="border-left: none; border-top: none; border-right: none; border-bottom: none; vertical-align: top;">{{ item.rate }}</td>
+                        </tr>
+                        {% endfor %}
+                        
+                         
+                    </tbody>
+                    
+                </table>
+               
+                
+            </td>
+        </tr>
+      
+        
+        <tr>
+            <td colspan="2">
+              <div class="footer">
+                <!-- Declaration -->
+                <div style="border: 1px solid black; padding: 5px; margin-left: -6px; margin-right: 5px;">
+                  <strong>Certified that the above goods are installed and working in good condition.</strong><br>
+                 
+                </div>
+          
+                <!-- Bank Details and Signature -->
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid black; margin-top: -1px; margin-left: -6px;">
+                  <tr>
+                    <td style="width: 25%; padding: 10px; border-right: 1px solid black; vertical-align: top; font-size: 12px;">
+                      <strong style="text-align: center;">CUSTOMER </strong><br><br>
+                      <strong>Name :</strong><br><br>
+                      <strong>Signature :</strong><br><br>
+                      <strong>Date :</strong><br><br>
+                     <strong>Office Seal :</strong>
+
+                    </td>
+                    <td style="width: 25%; padding: 10px; border-right: 1px solid black; vertical-align: top; font-size: 12px;">
+                      <strong style="text-align: center;">ELCOT</strong><br><br>
+                       <strong>Name :</strong><br><br>
+                      <strong>Signature :</strong><br><br>
+                      <strong>Date :</strong><br><br>
+                     <strong>Office Seal :</strong>
+
+                    </td>
+                    <td style="width: 25%; padding: 10px; border-right: 1px solid black; vertical-align: top; font-size: 12px;">
+                      <strong style="text-align: center;">SUPPLIER </strong><br><br>
+                      <strong>Name :</strong><br><br>
+                      <strong>Signature :</strong><br><br>
+                      <strong>Date :</strong> <br><br>
+                     <strong>Office Seal :</strong> 
+
+                    </td>
+                    <td style="width: 25%; padding: 10px; border-right: 1px solid black; vertical-align: top; font-size: 12px;">
+                      <strong style="text-align: center;">INSTALLATION DETAIL </strong><br><br>
+                      <strong>Installation Date : </strong><br><br>
+                      <strong>Warranty Exp date : </strong><br><br>
+                      <strong>Service Eng Name :</strong><br><br>
+                      <!-- <strong>Date :</strong> : Erode Main & IOBA0000025<br> -->
+                     <strong>Signature :</strong> <br>
+
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+          </tr>
+          
+    </table>
+    
+</body>
+</html>

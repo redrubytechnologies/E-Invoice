@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice - {{ in_no }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 10mm;
+            height: auto;
+            margin-bottom: 263px;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 12px;
+            margin: 0;
+            padding: 0;
+        }
+        .vertical-line{
+            margin-bottom: 1px;
+        }
+        .main-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid black;
+            margin-bottom: 0;
+        }
+
+        .main-table th,
+        .main-table td {
+            border: 1px solid rgb(255, 255, 255);
+            padding: 4px;
+            text-align: left;
+        }
+
+        .header {
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 5px;
+            background-color: #fff;
+        }
+
+        .company-logo {
+            float: left;
+            width: 80px;
+            margin-right: 10px;
+            background-color: #fff;
+        }
+
+        .company-name {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+            background-color: #fff;
+        }
+
+        .company-details {
+            font-size: 11px;
+            margin-bottom: 19px;
+            line-height: 1.3;
+            background-color: #fff;
+        }
+        .company{
+            background-color: #fff;
+        }
+        .consignee-details {
+            vertical-align: top;
+            padding: 19px;
+            background-color: #ffffff;
+            
+        }
+
+        .dc-details {
+            text-align: left;
+            vertical-align: top;
+            width: 50%;
+            padding: 5px;
+            background-color: #fff;
+        }
+
+        .dc-details table td {
+            text-align: left;
+            padding-left: 1px;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            
+        }
+
+        .items-table thead {
+            display: table-header-group;
+            
+        }
+
+        .items-table th {
+            font-weight: bold;
+            text-align: center;
+            padding: 5px;
+            font-size: 11px;
+            border: 1px solid black;
+            
+            
+        }
+
+        .items-table td {
+    text-align: center;
+    padding: 5px;
+    font-size: 11px;
+    vertical-align: top;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    font-family: "Times New Roman", Times, serif;
+    
+    /* Base text wrapping properties */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    white-space: normal;
+    max-width: 100%;
+}
+
+/* Description column styling (2nd column) */
+.items-table td:nth-child(2) {
+    text-align: left;
+    line-height: 1.3;
+    padding: 3px 5px;
+    max-width: 0;
+    width: 37%;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    hyphens: auto;
+}
+
+/* HSN/SAC column styling (3rd column) */
+.items-table td:nth-child(3) {
+    /* Force break anywhere needed for numbers/codes */
+    word-break: break-all;
+    /* Add a small right padding to prevent text touching border */
+    padding-right: 2px;
+}
+
+/* Add this to your selector that sets column widths */
+.items-table th:nth-child(3) {
+    /* Ensure width is properly maintained */
+    width: 9%;
+    min-width: 60px; /* Minimum width to prevent extreme narrowing */
+}
+
+
+        .right {
+            text-align: right;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 99.9%;
+            border: 1px solid rgb(255, 255, 255);
+            padding-top: 0px;
+            padding-bottom: 0px;
+            margin-bottom: -197px;
+            margin-left: 0px;
+        }
+
+        .footer table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .footer table td {
+            border: none;
+        }
+
+        .items-table tbody tr td {
+            position: relative;
+        }
+
+        .vertical-line {
+            position: fixed;
+            top: 0;
+            bottom: -70px;
+            width: 1px;
+            background-color: black;
+            z-index: -1;
+        }
+        
+        .foot-row {
+            position: absolute;
+            bottom: 0;
+            width: 99.4%;
+            background-color: #fff;
+            margin-bottom: -70px;
+            margin-left: -3px;
+            font-family: "Times New Roman", Times, serif;
+        }
+         /* .terms {
+        margin-top: 133px;
+        border: 1px solid black; 
+        border-bottom: none;
+        padding: 10px; 
+        height: 133px; 
+        position: fixed;
+        width: 97.2%;
+        } 
+        
+
+         .terms-columns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    gap: 20px; 
+} 
+
+ .terms-col {
+    width: 48%;
+}
+
+
+        .terms strong {
+            display: block;
+            font-size: 16px; 
+            margin-bottom: 10px; 
+            top: 1px; 
+        }  */
+
+        .terms {
+    margin-top: -165px;
+    border: 1px solid black;
+    border-bottom: none;
+    padding: 10px;
+    height: 133px;
+    width: 97.2%;
+    margin-left: -1.2px;
+    margin-bottom: 10px;
+}
+
+.terms strong {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.terms-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.terms-table td {
+    padding: 2px 8px;
+    vertical-align: top;
+    width: 50%;
+}
+
+
+
+    </style>
+</head>
+
+<body>
+    {% if is_igst %}
+   
+    <div class="vertical-line" style="left: 0mm; z-index: 1;"></div> 
+    <div class="vertical-line" style="left: 10mm;"></div>   
+    <div class="vertical-line" style="left: 80mm;"></div> 
+    <div class="vertical-line" style="left: 100mm;"></div>   
+    <div class="vertical-line" style="left: 110.5mm;"></div>   
+    <div class="vertical-line" style="left: 137mm;"></div>  
+    <div class="vertical-line" style="left: 145mm;"></div>   
+    <div class="vertical-line" style="left: 168.2mm;"></div>   
+    <div class="vertical-line" style="left: 100%; z-index: 1;"></div>
+    {% else %}
+  
+    <div class="vertical-line" style="left: 0mm; z-index: 1;"></div> 
+    <div class="vertical-line" style="left: 9mm; "></div>   
+    <div class="vertical-line" style="left: 74mm;"></div> 
+    <div class="vertical-line" style="left: 91.5mm;"></div>   
+    <div class="vertical-line" style="left: 101mm;"></div>   
+    <div class="vertical-line" style="left: 119.6mm;"></div>  
+    <div class="vertical-line" style="left: 127.5mm;"></div>   
+    <div class="vertical-line" style="left: 147.5mm;"></div> 
+    <div class="vertical-line" style="left: 155mm;"></div>  
+    <div class="vertical-line" style="left: 173.5mm;"></div>   
+    <div class="vertical-line" style="left: 100%; z-index: 1;"></div>
+    {% endif %}
+    
+    <table class="main-table">
+        <tr>
+            <td colspan="2" style="padding: 0; ">
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <td colspan="{% if is_igst %}8{% else %}10{% endif %}" class="header" style="border-top: 1px solid black; border-left: none; border-bottom: 1px solid black; border-right:none">
+                                <h2 style="margin: 0;">Tax Invoice</h2>
+                            </td>
+                        </tr>
+                        <tr>
+                            
+                            <td colspan="{% if is_igst %}8{% else %}10{% endif %}" class="header" style="border-top: 1px solid black; border-left: none; border-bottom: 1px solid black; border-right: none; height: 130px; padding: 10px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; height: 100%;">
+        
+        <!-- Left side: details -->
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around;">
+            <div style="text-align: left;margin-bottom: 40px;">
+                <strong>IRN:</strong> <span style="font-weight: normal;">{{ irn }}</span>
+            </div>
+            <div style="text-align: left;margin-bottom: 30px;"><strong>AckNo :</strong> <span style="font-weight: normal;">{{ ack_no }}</span></div>
+            <div style="text-align: left;"><strong>AckDt :</strong> <span style="font-weight: normal;">{{ ack_dt }}</span></div>
+        </div>
+        
+        <!-- Right side: QR code -->
+        <div style="width: 110px; height: 110px;margin-bottom: 40px;margin-right: 40px;">
+            {% if qr_code_b64 %}
+            <img src="data:image/png;base64,{{ qr_code_b64 }}" style="width: 110px; height: 110px;" />
+            {% endif %}
+            {% if not qr_code_b64 %}
+            <img class = "company-logo" src="data:image/png;base64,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
+oCiiigKKKKAooooCiiigKKKKAooooP/Z" style="height: 120px; width: 120px;"/>
+            {% endif %}
+        </div>
+        
+    </div>
+</td>
+
+                        </tr>
+                        <tr>
+                            <td colspan="{% if is_igst %}8{% else %}10{% endif %}" class="company" style=" border-bottom: 1px solid black;border-right:none;">
+                              <div style="display: flex; align-items: flex-start; justify-content: space-between; text-align: left;">
+                                <div style="display: flex; align-items: stretch; width: 100%;">
+
+                                    <div style="width: 60%; display: flex; align-items: flex-start;">
+                                      <div style="width: 80px; height: 80px; margin-right: 15px;">
+                                        <img class = "company-logo" src="data:image/png;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDE1MCAxNTAiIGZpbGw9
+                                        Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIx
+                                        NTAiIGhlaWdodD0iMTUwIiByeD0iNSIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTMzLjU3MSA2
+                                        MS4zOTk5QzI5LjU2OTQgNjUuNzcwMyAyNy40MzExIDY5LjU2NjYgMjUuNjU5NCA3NS4zNDA3QzI0
+                                        Ljg5NTcgNzcuODI4OSAyNC4xNzU1IDc4LjY3MDUgMjQuMDIyOCA4NC42MzZDMjMuODM5NSA5Mi41
+                                        Nzk0IDI0Ljc3MzYgOTUuMDIzNiAyNi42MzY5IDEwMC43MDJDMjguODM2MiAxMDcuNDk3IDMxLjMx
+                                        MDUgMTExLjYxMiAzNS45NTM2IDExNi4zOTdDMzkuMDY5MyAxMTkuNTg3IDQyLjA2MjkgMTIxLjcy
+                                        NSA0NC45MDM3IDEyMi44MDlDNDYuNzM2NSAxMjMuNTQzIDQ3LjUzMDcgMTIzLjYzOSA1MC41NTQ4
+                                        IDEyMy42MzlDNTMuNjcwNiAxMjMuNjM5IDU0LjQwMzcgMTIzLjUxMSA1Ni45Njk2IDEyMi42MThD
+                                        NjEuNzA0MyAxMjAuOTU5IDY3LjMyNDkgMTE3Ljc2OSA2NS40OTIxIDExNy43NjlDNjQuMzkyNCAx
+                                        MTcuNzY5IDU1LjUwMzQgMTEzLjcxOCA1MS43MTU2IDExMS40ODVDNDkuMzk0MSAxMTAuMTEzIDQ4
+                                        LjIwMjcgMTA5LjEyNCA0Ni4wMDM0IDEwNi43NjNDNDMuNTU5NyAxMDQuMTE1IDQwLjE5OTYgOTku
+                                        NDI2IDQwLjUzNTYgOTkuMTA3QzQwLjU5NjcgOTkuMDQzMiA0MS42OTYzIDk5LjkzNjQgNDIuOTQ4
+                                        NyAxMDEuMTE3QzUxLjk2IDEwOS41MzkgNTcuNDg4OSAxMTIuODU2IDY0LjIzOTcgMTEzLjc4MUM2
+                                        Ny42MzAzIDExNC4yNiA3NS4wODM3IDExNC40MTkgNzcuNTU3OSAxMTQuMDY5TDc4Ljk2MzEgMTEz
+                                        Ljg0NVYxMTIuMTIzVjExMC4zNjhMNzcuODMyOSAxMTAuNTU5Qzc1LjI2NyAxMTAuOTc0IDcyLjAy
+                                        OSAxMTEuMTM0IDcxLjg3NjMgMTEwLjg3OEM3MS43ODQ3IDExMC43MTkgNzEuNjAxNCAxMDkuNTA3
+                                        IDcxLjUwOTcgMTA4LjE5OUM3MS4xNzM3IDEwNC40MDMgNzAuMTk2MiAxMDAuMzE5IDY5LjE4ODIg
+                                        OTguNTAwOUM2Ny4wMTk0IDk0LjQ4MTMgNjMuNzUwOSA5MS45OTMgNTQuMDY3NyA4Ni45MjA4QzQy
+                                        LjgyNjYgODEuMDE5MSA0MC4xNjkgNzkuMTA1IDM3LjkwODYgNzUuMTQ5M0MzNi4wNDUyIDcxLjgz
+                                        MTUgMzUuNDY0OCA2OS4yMTU2IDM1LjcwOTIgNjUuMDM2NkMzNS44MDA5IDYzLjI1MDEgMzUuOTUz
+                                        NiA2MS4xNzY2IDM2LjA3NTggNjAuNDEwOUMzNi4xOTggNTkuNjEzNCAzNi4xMzY5IDU5LjA3MTEg
+                                        MzUuOTUzNiA1OS4wNzExQzM1LjgwMDkgNTkuMDcxMSAzNC43MzE3IDYwLjEyMzggMzMuNTcxIDYx
+                                        LjM5OTlaIiBmaWxsPSIjMkYxRjUwIi8+CjxwYXRoIGQ9Ik0xMDguMDcxIDUyLjY4N0MxMDYuNzkg
+                                        NDYuNzg5OSAxMDQuOTM5IDQyLjgzMjUgMTAxLjMwNiAzOC4xMDI3Qzk5Ljc0MTEgMzYuMDY0MyA5
+                                        OS40NjY2IDM0Ljk3MjYgOTQuNzg3NiAzMS41NDdDODguNTQ2MiAyNy4wMDMxIDg2LjA3ODkgMjYu
+                                        NDY3NSA4MC41MTY0IDI0Ljk1NjFDNzMuODc2OSAyMy4xMjEgNjkuMjI1MyAyMy4wMDQ0IDYyLjg0
+                                        MTggMjQuNDA2OEM1OC41NzQ5IDI1LjM1OTUgNTUuMjE2IDI2Ljc4NjggNTIuNzgyIDI4LjY2MjFD
+                                        NTEuMTg0NSAyOS44NTMyIDUwLjY2OTcgMzAuNDkyMSA0OS4wMDA2IDMzLjEyNTZDNDcuMjgwOSAz
+                                        NS44MzkgNDYuOTc4MiAzNi41NDc5IDQ2LjI3NTIgMzkuMjc1NUM0NC45ODY1IDQ0LjMxNDMgNDQu
+                                        NDMxNSA1MC45Njk4IDQ1LjQ0MzEgNDkuMzczN0M0Ni4wNTAxIDQ4LjQxNiA1NC4xOTEyIDQyLjkx
+                                        MSA1OC4wNjQ5IDQwLjg0NDlDNjAuNDQxNiAzOS41ODAzIDYxLjg4ODcgMzkuMDg4NyA2NC45ODc2
+                                        IDM4LjQ3NjNDNjguNDUwNiAzNy44MDk1IDc0LjA0OTYgMzcuNDcxNiA3NC4xMTg4IDM3Ljk0MDND
+                                        NzQuMTM2MSAzOC4wMjg3IDcyLjgxNTkgMzguNDkzNCA3MS4xODIyIDM4LjkzMjZDNTkuNDgzOCA0
+                                        Mi4xMzE4IDUzLjc4MzEgNDUuMTE1NiA0OS4zMTg0IDUwLjQ4NEM0Ny4wNjQ5IDUzLjE3MjcgNDIu
+                                        ODIzNyA1OS41NzU1IDQxLjczODMgNjEuOTIzOUw0MS4xNDExIDYzLjI3MDhMNDIuNTE2NiA2NC4y
+                                        MjE2TDQzLjkxNzUgNjUuMTlMNDQuMzg4NSA2NC4xMDAxQzQ1LjQ3MzYgNjEuNjM2NyA0Ny4xMzM0
+                                        IDU4LjcyODggNDcuNDIxNCA1OC43MzY3QzQ3LjU5OTQgNTguNzQ0OSA0OC42Njg1IDU5LjI1NDQg
+                                        NDkuNzYzNCA1OS44OTY1QzUyLjk4MDEgNjEuNjk5MiA1Ni43ODAxIDYzLjEwMTYgNTguNzg4NCA2
+                                        My4yMjc0QzYzLjE5NDkgNjMuNTU3MiA2Ni45ODU3IDYyLjA4NDIgNzYuMzgwNCA1Ni40NTFDODcu
+                                        Mjk3MiA0OS45MTg4IDkwLjI5MjMgNDguNjYwOSA5NC42OTg1IDQ4Ljg3NTdDOTguMzc2MSA0OS4w
+                                        ODQxIDEwMC43ODUgNTAuMDIyNSAxMDMuOTg3IDUyLjU0MTlDMTA1LjM2MyA1My42MDc3IDEwNi45
+                                        MzQgNTQuODg1MiAxMDcuNDc4IDU1LjQxNDJDMTA4LjA0OCA1NS45NjA4IDEwOC41MTQgNTYuMjA2
+                                        OSAxMDguNjE2IDU2LjA0NzNDMTA4LjcgNTUuOTE0MyAxMDguNDQ5IDU0LjQwMjIgMTA4LjA3MSA1
+                                        Mi42ODdaIiBmaWxsPSIjQTQyQTI1Ii8+CjxwYXRoIGQ9Ik04MC43OTI1IDEyNS43NjJDODYuNDI5
+                                        MyAxMjcuMTQ0IDkwLjY0NjYgMTI3LjE0MSA5Ni4zMDk2IDEyNS44MDVDOTguNzUwMiAxMjUuMjI5
+                                        IDk5LjgxMDEgMTI1LjQ1IDEwNC44MDkgMTIyLjU2QzExMS40NTYgMTE4LjY5MyAxMTIuOTk5IDEx
+                                        Ni42MTIgMTE2LjczOCAxMTIuMDU0QzEyMS4yMjggMTA2LjYyNiAxMjMuMzY3IDEwMi4zMTEgMTI0
+                                        Ljk1OSA5NS43MDQyQzEyNi4wMDkgOTEuMjgxNSAxMjYuMjUzIDg3LjUwMyAxMjUuNzA2IDg0LjM5
+                                        NjJDMTI1LjM4MSA4Mi4zNzQ2IDEyNS4wNTcgODEuNjExMyAxMjMuNTIyIDc4Ljg5MDFDMTIxLjk0
+                                        MSA3Ni4wODY1IDEyMS40NjQgNzUuNDkxNiAxMTkuNDI0IDczLjYzNkMxMTUuNjUzIDcwLjIxNzUg
+                                        MTEwLjE2OCA2Ni43NzkgMTExLjA5OCA2OC40MjgyQzExMS42NTYgNjkuNDE3NyAxMTIuODI1IDc5
+                                        LjQ3MjcgMTEyLjkwNSA4NC4wMTQ0QzExMi45NTIgODYuNzk5NiAxMTIuNzQxIDg4LjM3MzUgMTEx
+                                        LjkwOSA5MS41NTA3QzExMC45NjUgOTUuMDkzNSAxMDguODAxIDEwMC40OTcgMTA4LjM2OCAxMDAu
+                                        MzU3QzEwOC4yODQgMTAwLjMzNCAxMDguNDYzIDk4Ljg5MTMgMTA4LjgwMSA5Ny4xNjUyQzExMS4x
+                                        NzYgODQuNzgyMiAxMTEuMTA3IDc4LjEyMzIgMTA4LjQ0NCA3MS41NzlDMTA3LjExOCA2OC4yODUx
+                                        IDEwMy40NjcgNjEuNDk3NCAxMDEuOTIxIDU5LjQ0OUwxMDEuMDI0IDU4LjI5OEw5OS42MDI3IDU5
+                                        LjE3MjNMOTguMTU1MSA2MC4wNjI4TDk4Ljg4NjcgNjAuOTgyN0MxMDAuNTMxIDYzLjA4MTEgMTAy
+                                        LjMwNiA2NS45MTM3IDEwMi4xNzMgNjYuMTgwN0MxMDIuMDg4IDY2LjM0NDEgMTAxLjE4MSA2Ny4x
+                                        MjQzIDEwMC4xNDggNjcuODcwNkM5Ny4xODY3IDcwLjA5OTcgOTQuMzEzOSA3My4wNTE3IDkzLjMy
+                                        NTMgNzQuODgxN0M5MS4xMDk3IDc4Ljg3MzMgOTAuNzE1NyA4My4wNzczIDkxLjQ0NTQgOTQuMzY1
+                                        QzkyLjI4MTYgMTA3LjQ3NiA5Mi4wNTEyIDExMC44MzggODkuOTM0OCAxMTQuODhDODguMTQzMyAx
+                                        MTguMjQxIDg2LjI3OTYgMTIwLjA5MSA4Mi43MDc3IDEyMS45OTJDODEuMTg3MyAxMjIuODE2IDc5
+                                        LjM5OSAxMjMuNzMxIDc4LjcwNTMgMTI0LjAxQzc3Ljk4NTMgMTI0LjMwNCA3Ny41Njg5IDEyNC42
+                                        MzUgNzcuNjYxOSAxMjQuOEM3Ny43Mzk0IDEyNC45MzcgNzkuMTUwNiAxMjUuMzY1IDgwLjc5MjUg
+                                        MTI1Ljc2MloiIGZpbGw9IiMwMDcwQUMiLz4KPC9zdmc+Cg==
+                                        
+                                        " style="height: 80px; width: 80px;"/>     
+                                                                        <div style="font-weight: bold; font-size: 16px;margin-top: 80px; margin-left: 15px;">ZIGMA</div>
+
+                                    
+                                    </div>
+
+
+
+                                      <div style="text-align: left;font-size: 11px;">
+                                        <div style="font-weight: bold;">THE ZIGMA TECHNOLOGIES INDIA (P) LIMITED</div>
+                                        <div style="font-size: 11.5px;">
+                                          <strong>Warehouse :</strong> No.T.S.69, First Floor, SIDCO Industrial Estate Guindy
+                                                 Chennai,Tamil Nadu - 600032<br>
+                                          <strong>Head Office:</strong> Amara Complex, 747, S.K.C Road, <br> Erode – 638001<br>
+                                          <strong>GSTIN:</strong> 33AACCT0611K1ZQ, <strong>PAN No:</strong> AACCT0611K<br>
+                                          <strong>Email:</strong> info@zigmaindia.com<br>
+                                          <strong>Web:</strong> www.zigmaindia.com<br>
+                                          <strong>Ph:</strong> 0424-2263507, 2261068
+                                        </div>
+                                      </div>
+                                    </div>
+                                  
+                                    <!-- Vertical Divider -->
+                                    <div style="width: 1px; background-color: #000000;  height: 140px; margin-top: -6px; margin-bottom: -10px; "></div>
+                                  
+                                    <!-- Right Section: Invoice Details -->
+                                    <div style="width: 45%; font-size: 12px; text-align: left;">
+                                        <div style=" max-width: 500px;">
+                                            <div style="border-bottom: 1px solid #000000; padding: 2px 0; display: flex; width: 100%; box-sizing: border-box;">
+                                                <div style="width: 120px; font-weight: bold;margin-left:6px ; font-size: 12px;">Invoice No :</div>
+                                                <div style="text-align: left;font-size: 12px;">{{quotation_no}}</div>
+                                            </div>
+                                              
+                                          
+                                            <div style="border-bottom: 1px solid #000000; display: flex; text-align: left;">
+                                              <div style="width: 120px; font-weight: bold;margin-left: 6px;font-size: 12px;">Invoice Date :</div>
+                                              <div style="margin-right: 45px;font-size: 12px;">{{date_order}}</div>
+                                            </div>
+                                          
+                                            <div style="border-bottom: 1px solid #000000; padding: 2px 0; display: flex;">
+                                              <div style="width: 120px; font-weight: bold;margin-left: 6px;font-size: 12px;">PO No :</div>
+                                              <div style="margin-right: 40px;font-size: 11px;">{{po_no}}</div>
+                                            </div>
+                                          
+                                            <div style="border-bottom: 1px solid #000000; padding: 2px 0; display: flex;">
+                                              <div style="width: 120px; font-weight: bold;margin-left: 6px;font-size: 12px;">PO Date :</div>
+                                              <div style="margin-right: 30px;font-size: 12px;">{{po_date}}</div>
+                                            </div>
+                                          
+                                            <div style="border-bottom: 1px solid #000000; padding: 2px 0; display: flex;">
+                                              <div style="width: 120px; font-weight: bold;margin-left: 6px;font-size: 12px;">DC No :</div>
+                                              <div style="margin-right: 60px;font-size: 12px;">{{dc_no}}</div>
+                                            </div>
+                                          
+                                            <div style="padding: 2px 0; display: flex;">
+                                              <div style="width: 200px; font-weight: bold;margin-left: 6px;font-size: 12px;">DC Date :</div>
+                                              <div style="margin-right: 135px;font-size: 12px;">{{due_date}}</div>
+                                            </div>
+                                          </div>
+                                          
+                                    </div>
+                                  </div>
+                            </td>
+                          </tr>
+                          
+                          
+
+                          <tr style="background-color: white; z-index: 100;">
+                            <td colspan="10" style="padding: 0; border-bottom: 1px solid black; border-left: none;border-right:none">
+                              <div style="display: flex; width: 100%; font-size: 13px;">
+                                
+                                <!-- Left Block -->
+                                <div style="flex: 1.24; padding: 10px; border-right: 1px solid black;text-align: left;font-size: 12px;">
+                                  <strong>Consignee Address :</strong><br>
+                                  {% if customer_title %}{{customer_title}}<br>{% endif %}
+                                  {{contact_company}}<br>{{address1}} {{address2}}<br>{{city}} {{zip}}, {{state}}, {{country}} <br>
+                                  <strong>GSTIN :</strong> {{consignee_gstin|default('UNREGISTERED', true)}}<br>
+                                  <strong>Contact Person :</strong> {{consignee}}<br>
+                                  <strong>Mobile No:</strong> {{phone}}
+                                </div>
+
+                                <!-- Right Block -->
+                                <div style="flex: 1; padding: 10px 10px 10px 10px;text-align: left; font-size: 12px;">
+                                  <strong>Billing Address :</strong><br>
+                                  {{ billing_address }} <br>
+                                  {{ba}} {{ba2}}<br>
+                                  {{bc}} {{bz}}, {{billing_state}}, {{billing_country}}
+                                  <br>
+
+                                  <br>
+                                  <strong style="font-size: 12px;">GSTIN :</strong> {{bill_vat|default('UNREGISTERED', true)}}
+                                </div>
+                          
+                              </div>
+                            </td>
+                          </tr>
+                          
+                  
+                          {% if is_igst %}
+                          <colgroup>
+                            <col style="width: 4%">
+                            <col style="width: 42%">
+                            <col style="width: 5%">
+                            <col style="width: 5%">
+                            <col style="width: 15%">
+                            <col style="width: 5%">
+                            <col style="width: 12%">
+                            <col style="width: 12%">
+                          </colgroup>
+                          <tr>
+                              <th style="width: 4%; border: none;">S.No</th>
+                              <th style="width: 42%; border: none;">Description of Goods</th>
+                              <th style="width: 5%; border: none;">HSN/SAC</th>
+                              <th style="width: 5%; border: none;">Qty</th>
+                              <th style="width: 15%; border-left: none; border-bottom: none;">Rate in Rs</th>
+                              <th colspan="2" style="width: 16%; background-color: #fff; border-right: none; border-left: none;">IGST</th>
+                              <th style="width: 12%; border-bottom: none; border-left: none; border-right: none;border-bottom: none;">Amount in Rs</th>
+                          </tr>
+                          <tr>
+                              <th colspan="5" style="border-right: none; border-left: none; border-top: none;"></th>
+                              <th style="width: 3%; border-right: none; border-left: none;">%</th>
+                              <th style="width: 8%; border-left: none; border-right: none;">Amount</th>
+                              <th style="border-right: none;border-top: none; border-left: none;"></th>
+                          </tr>
+                          {% else %}
+                          <colgroup>
+                            <col style="width: 4%">
+                            <col style="width: 37%">
+                            <col style="width: 8%">
+                            <col style="width: 5%">
+                            <col style="width: 10%">
+                            <col style="width: 5%">
+                            <col style="width: 9%">
+                            <col style="width: 5%">
+                            <col style="width: 9%">
+                            <col style="width: 8%">
+                          </colgroup>
+                          <tr>
+                              <th style="width: 4%; border: none;">S.No</th>
+                              <th style="width: 37%; border: none;">Description of Goods</th>
+                              <th style="width: 8%; border: none;">HSN/SAC</th>
+                              <th style="width: 5%; border: none;">Qty</th>
+                              <th style="width: 10%; border-left: none; border-bottom: none;">Rate in Rs</th>
+                              <th colspan="2" style="width: 12%; background-color: #fff; border-left: none;border-left: none;">CGST</th>
+                              <th colspan="2" style="width: 12%; background-color: #fff; border-left: none;">SGST</th>
+                              <th style="width: 10%; border-bottom: none; border-left: none; border-right: none; border-bottom:none;">Amount in Rs</th>
+                          </tr>
+                          <tr>
+                              <th colspan="5" style="border-right: none; border-left: none; border-top: none;"></th>
+                              <th style="width: 3%; border-right: none; border-left: none;">%</th>
+                              <th style="width: 9%; border-left: none; border-right: none;">Amount</th>
+                              <th style="width: 3%; border-right: none;border-left: none; ">%</th>
+                              <th style="width: 9%; border-right: none;border-left: none; ">Amount</th>
+                              <th style="border-right: none; border-top: none;"></th>
+                          </tr>
+                          {% endif %}
+                      </thead>
+                    <tbody>
+                      {% for item_data in items_with_lots %}
+                        <tr class="no-row" style="border-left: none; border-bottom: none;">
+                            <td style="border: none; min-width: 3ch; max-width: 3ch;">{{ loop.index }}</td>
+                            <td style="border: none; min-width: 26ch; max-width: 26ch; font-size: 11px;">
+                                {{ item_data.item.description }}
+                                {% if item_data.lot_numbers %}
+                                    <br><br><span style="font-size:11px;"><strong>S/N :</strong> {{ item_data.lot_numbers|join(', ') }}</span>
+                                {% endif %}
+                            </td>
+
+                            <td style="text-align: center; border: none; min-width: 4ch; max-width: 4ch;">{{ item_data.item.hsn_code }}</td>
+
+                            <td style="border: none; min-width: 4ch; max-width: 4ch;">{{ item_data.item.order_qty }}</td>
+                            <td class="right" style="border: none; min-width: 9ch; max-width: 9ch;">{{ "%.2f"|format(item_data.item.price_unit) }}</td>
+                            {% if is_igst %}
+
+                            <td style="border: none; min-width: 3ch; max-width: 3ch;">{{ item_data.item.igst_rate|default(18) }}</td>
+                            <td class="right" style="border: none; min-width: 10ch; max-width: 10ch;">{{ "%.2f"|format(item_data.item.igst_amount) }}</td>
+                            {% else %}
+
+                            <td style="border: none; min-width: 3ch; max-width: 3ch;">{{ item_data.item.cgst_rate|default(9) }}</td>
+                            <td class="right" style="border: none; min-width: 9ch; max-width: 9ch;">{{ "%.2f"|format(item_data.item.cgst_amount) }}</td>
+                            <td style="border: none; min-width: 3ch; max-width: 3ch;">{{ item_data.item.sgst_rate|default(9) }}</td>
+                            <td class="right" style="border: none; min-width: 9ch; max-width: 9ch;">{{ "%.2f"|format(item_data.item.sgst_amount) }}</td>
+                            {% endif %}
+                            <td class="right" style="border: none; min-width: 9ch; max-width: 9ch;">{{ "%.2f"|format(item_data.item.price_subtotal) }}</td>
+                        </tr>
+                        {% endfor %}
+                        
+                         <tr >
+                            <table class="foot-row">
+                                {% if is_igst %}
+                       
+                                <tr>
+                                    <td colspan="5" class="right bold" style="width: 74%; text-align: right; border-top: 1px solid black; border-right: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black;">Total:</td>
+                                    <td colspan="2" class="right bold" style="width: 16%; text-align: right; border-right: 1px solid black; border-bottom: 1px solid black;  border-top: 1px solid black; ">{{ "%.2f"|format(total_igst) }}</td>
+                                    <td colspan="1" class="right bold" style="width: 11%; text-align: right; border-right: 1px solid black; border-bottom: 1px solid black; border-right:1px solid #fff;  border-top: 1px solid black; ">{{ "%.2f"|format(item_untaxed_amount) }}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" rowspan="2" class="right bold" style="width: 45%; text-align: left; font-size: 10px;  ">Amount (In Words)<br>{{ amount_in_words }}</td>
+                                    <td colspan="3"></td>
+                                    <td colspan="2" class="right bold" style="width: 16%; text-align: right; border-right: 1px solid rgb(0, 0, 0);">Tax Value Amount</td>
+                                    <td colspan="1" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black; border-right:1px solid #fff; border-bottom: 1px solid black;">{{ "%.2f"|format(amount_tax) }}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3"></td>
+                                    <td colspan="2" class="right bold" style="width: 16%; text-align: right; border-right: 1px solid black;">Total Amount</td>
+                                    <td colspan="1" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black; border-right:1px solid #fff;">{{ "%.2f"|format(amount_totals) }}</td>
+                                </tr>
+                                {% else %}
+                               
+                                <tr>
+                                    <td colspan="5" class="right bold" style="width: 70%; border-top: 1px solid black; text-align: right; border-right: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black;">Total:</td>
+                                    <td colspan="2" class="right bold" style="width: 9%;  border-top: 1px solid black; text-align: right; border-right: 1px solid black; border-bottom: 1px solid black;">{{ "%.2f"|format(total_cgst) }}</td>
+                                    <td colspan="2" class="right bold" style="width: 12.2%;  border-top: 1px solid black;  text-align: right; border-right: 1px solid black; border-bottom: 1px solid black;">{{ "%.2f"|format(total_sgst) }}</td>
+                                    <td colspan="2" class="right bold" style="width: 12.6%;  border-top: 1px solid black; text-align: right; border-right: 1px solid black; border-bottom: 1px solid black; border-right:1px solid #fff;">{{ "%.2f"|format(item_untaxed_amount) }}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" rowspan="2" class="right bold" style="width: 45%; text-align: left;padding-bottom: -400px; border-left: 1px solid black; font-size: 10px;">Amount (In Words)<br>{{ amount_in_words }}</td>
+                                    <td colspan="4"></td>
+                                    <td colspan="3" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black;">Tax Value Amount</td>
+                                    <td colspan="2" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black; border-right:1px solid #fff; border-bottom: 1px solid black;">{{ "%.2f"|format(amount_tax) }}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"></td>
+                                    <td colspan="3" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black;">Total Amount</td>
+                                    <td colspan="2" class="right bold" style="width: 9.8%; text-align: right; border-right: 1px solid black; border-right:1px solid #fff;">{{ "%.2f"|format(amount_totals) }}</td>
+                                </tr>
+                                
+                                {% endif %}
+                                <tr>
+                                    <td colspan="{% if is_igst %}8{% else %}11{% endif %}" style="text-align: left; font-size: 12px; padding: 5px; border-top: 1px solid black; border-left: 1px solid black;">
+                                        <strong>Related Deliveries ({{ delivery_count }}) :</strong>
+                                        {% if delivery_dc_numbers %}
+                                            {{ delivery_dc_numbers | join(', ') }}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </table>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="padding:0; margin:0;">
+              <div class="footer">
+                <!-- Declaration -->
+                <div style="border: 1px solid black; padding: 12px;">
+                  <strong>Declaration:</strong><br>
+                  We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct
+                </div>
+          
+                <!-- Bank Details and Signature -->
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid black; margin-top: -1px;">
+                  <tr>
+                    <td style="width: 50%; padding: 10px; border-right: 1px solid black; vertical-align: top;">
+                      <strong>Company's Bank Details</strong><br>
+                      <strong>Bank Name</strong> : Indian Overseas Bank<br>
+                      <strong>Account No.</strong> : 002502000004546<br>
+                      <strong>Branch & IFSC Code</strong> : Erode Main & IOBA0000025
+                    </td>
+                    <td style="width: 50%; padding: 8px 10px 6px 10px; text-align: center; vertical-align: top;">
+                      <strong>For The Zigma Technologies India (P) Limited</strong>
+                      {% if dsc_signed and dsc_sig_img %}
+                      <img src="data:image/png;base64,{{ dsc_sig_img }}"
+                           style="width:100%; height:36px; display:block; margin:1px 0 0 0;"/>
+                      {% endif %}
+                      <strong>Authorized Signatory</strong>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+          </tr>
+          
+    </table>
+    
+</body>
+</html>

@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_project_task_assign_wizard_user,access.project.task.assign.wizard.user,model_project_task_assign_wizard,base.group_user,1,1,1,1
+access_employee_district_map_user,access.employee.district.map.user,model_employee_district_map,base.group_user,1,1,1,1
+access_employee_district_user,district,model_district,base.group_user,1,1,1,1
+access_project_assign_task_wizard,project.assign.task.wizard,model_project_assign_task_wizard,base.group_user,1,1,1,1
+access_invoice_bulk_serial_wizard,invoice.bulk.serial.wizard,model_invoice_bulk_serial_wizard,base.group_user,1,1,1,1
+access_invoice_edi_summary_wizard,invoice.edi.summary.wizard,model_invoice_edi_summary_wizard,base.group_user,1,1,1,1
+access_invoice_edi_summary_line,invoice.edi.summary.line,model_invoice_edi_summary_line,base.group_user,1,1,1,1
